@@ -61,44 +61,57 @@ export function useGs1GameBuffer(
       setError(null);
 
       const targetQueryKey = `${targetPrefix}|${targetCountryFilter}|${targetCode ?? ""}`;
-      const capturedConfirmationCount = confirmationCountRef.current;
-      const startPage =
-        capturedConfirmationCount > acknowledgedConfirmationCountRef.current
-          ? 1
-          : targetPage;
-
       try {
-        const {
-          products: newProducts,
-          nextPage,
-          hasMore: moreAvailable,
-        } = await fetchGs1Products({
-          prefix: targetPrefix,
-          countryFilter: targetCountryFilter,
-          page: startPage,
-          code: targetCode,
-          excludedCodes: reviewedCodesRef.current,
-        });
+        while (true) {
+          const capturedConfirmationCount = confirmationCountRef.current;
+          const startPage =
+            capturedConfirmationCount > acknowledgedConfirmationCountRef.current
+              ? 1
+              : targetPage;
 
-        if (generation !== queryGenRef.current) return;
-
-        acknowledgedConfirmationCountRef.current = capturedConfirmationCount;
-        pageRef.current = nextPage;
-        setBufferState((prev) => {
-          const existingItems =
-            append && prev.queryKey === targetQueryKey ? prev.items : [];
-          const existingCodes = new Set(existingItems.map((p) => p.code));
-          const uniqueNew = newProducts.filter(
-            (p) =>
-              !existingCodes.has(p.code) &&
-              !reviewedCodesRef.current.has(p.code),
-          );
-          return {
-            queryKey: targetQueryKey,
-            items: [...existingItems, ...uniqueNew],
+          const {
+            products: newProducts,
+            nextPage,
             hasMore: moreAvailable,
-          };
-        });
+          } = await fetchGs1Products({
+            prefix: targetPrefix,
+            countryFilter: targetCountryFilter,
+            page: startPage,
+            code: targetCode,
+            excludedCodes: reviewedCodesRef.current,
+          });
+
+          if (generation !== queryGenRef.current) return;
+
+          // A confirmation can move unseen products before a terminal page.
+          // Leave the count unacknowledged so the next fetch starts on page 1.
+          if (
+            !targetCode?.trim() &&
+            !moreAvailable &&
+            capturedConfirmationCount !== confirmationCountRef.current
+          ) {
+            continue;
+          }
+
+          acknowledgedConfirmationCountRef.current = capturedConfirmationCount;
+          pageRef.current = nextPage;
+          setBufferState((prev) => {
+            const existingItems =
+              append && prev.queryKey === targetQueryKey ? prev.items : [];
+            const existingCodes = new Set(existingItems.map((p) => p.code));
+            const uniqueNew = newProducts.filter(
+              (p) =>
+                !existingCodes.has(p.code) &&
+                !reviewedCodesRef.current.has(p.code),
+            );
+            return {
+              queryKey: targetQueryKey,
+              items: [...existingItems, ...uniqueNew],
+              hasMore: moreAvailable,
+            };
+          });
+          break;
+        }
       } catch (err) {
         if (generation !== queryGenRef.current) return;
         console.error("Error loading GS1 products:", err);
