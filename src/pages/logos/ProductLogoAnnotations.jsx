@@ -11,10 +11,10 @@ import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import Loader from "../../components/Loader";
 
-import LabelFilter from "../../components/QuestionFilter/LabelFilter";
 import LogoGrid from "../../components/LogoGrid";
 import AnnotateLogoModal from "../../components/AnnotateLogoModal";
 import { logoTypeOptions } from "../../components/logoTypeOptions";
+import LogoValueInput from "../../components/LogoValueInput";
 import robotoff from "../../robotoff";
 import off from "../../off";
 import useUrlParams from "../../hooks/useUrlParams";
@@ -277,38 +277,25 @@ export default function AnnotateLogosFromProducts() {
             ))}
           </TextField>
 
-          {!TYPE_WITHOUT_VALUE.includes(internalFilter.tagtype) &&
-            (["categories", "labels"].includes(internalFilter.tagtype) ? (
-              <LabelFilter
-                showKey
-                value={internalFilter.tag}
-                onChange={(newValue) =>
-                  setInternalFilter((prev) => ({
-                    ...prev,
-                    tag: newValue,
-                  }))
-                }
-                label="tag"
-                sx={{ minWidth: 200 }}
-                insightType={OFF_2_ROBOTOFF[internalFilter.tagtype]}
-                error={!internalFilter.tag}
-                helperText={!internalFilter.tag ? "A tag is required" : ""}
-              />
-            ) : (
-              <TextField
-                value={internalFilter.tag}
-                onChange={(event) =>
-                  setInternalFilter((prev) => ({
-                    ...prev,
-                    tag: event.target.value,
-                  }))
-                }
-                label="tag"
-                sx={{ minWidth: 200 }}
-                error={!internalFilter.tag}
-                helperText={!internalFilter.tag ? "A tag is required" : ""}
-              />
-            ))}
+          {!TYPE_WITHOUT_VALUE.includes(internalFilter.tagtype) && (
+            <LogoValueInput
+              type={
+                OFF_2_ROBOTOFF[internalFilter.tagtype] ?? internalFilter.tagtype
+              }
+              value={internalFilter.tag}
+              onChange={(newValue) =>
+                setInternalFilter((prev) => ({
+                  ...prev,
+                  tag: newValue,
+                }))
+              }
+              label="tag"
+              size="medium"
+              sx={{ minWidth: 200 }}
+              error={!internalFilter.tag}
+              helperText={!internalFilter.tag ? "A tag is required" : ""}
+            />
+          )}
 
           <Button
             disabled={

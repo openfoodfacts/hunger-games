@@ -13,6 +13,8 @@ interface LogoValueInputProps {
   label?: string;
   size?: "small" | "medium";
   fullWidth?: boolean;
+  error?: boolean;
+  helperText?: string;
   sx?: SxProps<Theme>;
 }
 
@@ -28,6 +30,8 @@ export default function LogoValueInput({
   label,
   size = "small",
   fullWidth,
+  error,
+  helperText,
   sx,
 }: LogoValueInputProps) {
   const safeValue = value ?? "";
@@ -42,6 +46,8 @@ export default function LogoValueInput({
         insightType={type}
         label={label}
         size={size}
+        error={error}
+        helperText={helperText}
         sx={sx}
       />
     );
@@ -57,6 +63,8 @@ export default function LogoValueInput({
         fullWidth={fullWidth}
         size={size}
         label={label}
+        error={error}
+        helperText={helperText}
         sx={sx}
       />
     );
@@ -69,6 +77,8 @@ export default function LogoValueInput({
       onChange={(event) => onChange(event.target.value)}
       label={label}
       size={size}
+      error={error}
+      helperText={helperText}
       sx={sx}
     />
   );
