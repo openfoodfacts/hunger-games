@@ -62,6 +62,7 @@ export function useGs1GameBuffer(
 
       const targetQueryKey = `${targetPrefix}|${targetCountryFilter}|${targetCode ?? ""}`;
       try {
+        const fetchedProducts: Gs1Product[] = [];
         while (true) {
           const capturedConfirmationCount = confirmationCountRef.current;
           const startPage =
@@ -83,6 +84,8 @@ export function useGs1GameBuffer(
 
           if (generation !== queryGenRef.current) return;
 
+          fetchedProducts.push(...newProducts);
+
           // A confirmation can move unseen products before a terminal page.
           // Leave the count unacknowledged so the next fetch starts on page 1.
           if (
@@ -98,12 +101,17 @@ export function useGs1GameBuffer(
           setBufferState((prev) => {
             const existingItems =
               append && prev.queryKey === targetQueryKey ? prev.items : [];
-            const existingCodes = new Set(existingItems.map((p) => p.code));
-            const uniqueNew = newProducts.filter(
-              (p) =>
-                !existingCodes.has(p.code) &&
-                !reviewedCodesRef.current.has(p.code),
-            );
+            const seenCodes = new Set(existingItems.map((p) => p.code));
+            const uniqueNew = fetchedProducts.filter((p) => {
+              if (
+                seenCodes.has(p.code) ||
+                reviewedCodesRef.current.has(p.code)
+              ) {
+                return false;
+              }
+              seenCodes.add(p.code);
+              return true;
+            });
             return {
               queryKey: targetQueryKey,
               items: [...existingItems, ...uniqueNew],
