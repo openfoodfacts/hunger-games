@@ -7,10 +7,9 @@ import Button from "@mui/material/Button";
 
 import { useTranslation } from "react-i18next";
 
-import LabelFilter from "../components/QuestionFilter/LabelFilter";
 import { TYPE_WITHOUT_VALUE } from "../const";
 import { logoTypeOptions } from "./logoTypeOptions";
-import TaxonomyAutoSelect from "./TaxonomyAutoSelect";
+import LogoValueInput from "./LogoValueInput";
 
 const getFormattedValues = ({ type, value, count, barcode }) => {
   let formattedValue = value.toLowerCase().trim();
@@ -76,35 +75,14 @@ const LogoSearchForm = (props) => {
             </MenuItem>
           ))}
         </TextField>
-        {["label", "category", "packaging"].includes(innerType) ? (
-          <LabelFilter
-            showKey
-            fullWidth
-            value={innerValue}
-            onChange={(newValue) => updateDraft({ value: newValue })}
-            insightType={innerType}
-            label={t("logos.value")}
-            size="small"
-          />
-        ) : innerType === "brand" ? (
-          <TaxonomyAutoSelect
-            taxonomy="brand"
-            value={innerValue}
-            onChange={(newValue) => updateDraft({ value: newValue })}
-            showKey
-            fullWidth
-            size="small"
-            label={t("logos.value")}
-          />
-        ) : (
-          <TextField
-            fullWidth
-            value={innerValue}
-            onChange={(event) => updateDraft({ value: event.target.value })}
-            label={t("logos.value")}
-            size="small"
-          />
-        )}
+        <LogoValueInput
+          type={innerType}
+          value={innerValue}
+          onChange={(newValue) => updateDraft({ value: newValue })}
+          label={t("logos.value")}
+          size="small"
+          fullWidth
+        />
       </Stack>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
         <TextField
