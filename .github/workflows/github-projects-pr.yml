@@ -21,6 +21,8 @@ on:
       - auto_merge_enabled
       - auto_merge_disabled
 
+permissions: read-all
+
 jobs:
   add-to-project:
     name: Add issue to project
