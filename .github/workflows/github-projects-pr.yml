@@ -21,24 +21,26 @@ on:
       - auto_merge_enabled
       - auto_merge_disabled
 
+permissions: read-all
+
 jobs:
   add-to-project:
     name: Add issue to project
     runs-on: ubuntu-slim
     if: github.event.pull_request.head.repo.full_name == github.repository
     steps:
-      - uses: actions/add-to-project@main
+      - uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # main
         with:
           project-url: https://github.com/orgs/openfoodfacts/projects/40
           github-token: ${{ secrets.ADD_TO_PROJECT_PAT || github.token }}
           label-operator: AND
-      - uses: actions/add-to-project@main
+      - uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # main
         with:
           project-url: https://github.com/orgs/openfoodfacts/projects/136 # Add issue to the Translations project
           github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
           labeled: 🌐 Translations, translations, i18n, Translations
           label-operator: OR
-      - uses: actions/add-to-project@main
+      - uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # main
         with:
           project-url: https://github.com/orgs/openfoodfacts/projects/137 # Add issue to the Javascript across OFF project
           github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
