@@ -1,4 +1,4 @@
-# .github/workflows/auto-author-assign.yml
+# .github/workflows/auto-assign-pr.yml
 name: "Auto Author Assign"
 
 on:
@@ -14,6 +14,4 @@ permissions:
 
 jobs:
   assign-author:
-    runs-on: ubuntu-slim
-    steps:
-      - uses: toshimaru/auto-author-assign@v3.1.1
+    uses: openfoodfacts/.github/.github/workflows/auto-assign-pr.yml@d5f227d313a208f5eb95043281f03aa9574ddc63 # openfoodfacts/.github#96
