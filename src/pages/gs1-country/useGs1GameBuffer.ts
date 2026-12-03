@@ -61,8 +61,30 @@ export function useGs1GameBuffer(
       setError(null);
 
       const targetQueryKey = `${targetPrefix}|${targetCountryFilter}|${targetCode ?? ""}`;
+      const fetchedProducts: Gs1Product[] = [];
+      const mergeFetchedProducts = (moreAvailable?: boolean) => {
+        setBufferState((prev) => {
+          const existingItems =
+            append && prev.queryKey === targetQueryKey ? prev.items : [];
+          const seenCodes = new Set(existingItems.map((p) => p.code));
+          const uniqueNew = fetchedProducts.filter((p) => {
+            if (seenCodes.has(p.code) || reviewedCodesRef.current.has(p.code)) {
+              return false;
+            }
+            seenCodes.add(p.code);
+            return true;
+          });
+          return {
+            queryKey: targetQueryKey,
+            items: [...existingItems, ...uniqueNew],
+            hasMore:
+              moreAvailable ??
+              (prev.queryKey === targetQueryKey ? prev.hasMore : true),
+          };
+        });
+      };
+
       try {
-        const fetchedProducts: Gs1Product[] = [];
         while (true) {
           const capturedConfirmationCount = confirmationCountRef.current;
           const startPage =
@@ -98,30 +120,14 @@ export function useGs1GameBuffer(
 
           acknowledgedConfirmationCountRef.current = capturedConfirmationCount;
           pageRef.current = nextPage;
-          setBufferState((prev) => {
-            const existingItems =
-              append && prev.queryKey === targetQueryKey ? prev.items : [];
-            const seenCodes = new Set(existingItems.map((p) => p.code));
-            const uniqueNew = fetchedProducts.filter((p) => {
-              if (
-                seenCodes.has(p.code) ||
-                reviewedCodesRef.current.has(p.code)
-              ) {
-                return false;
-              }
-              seenCodes.add(p.code);
-              return true;
-            });
-            return {
-              queryKey: targetQueryKey,
-              items: [...existingItems, ...uniqueNew],
-              hasMore: moreAvailable,
-            };
-          });
+          mergeFetchedProducts(moreAvailable);
           break;
         }
       } catch (err) {
         if (generation !== queryGenRef.current) return;
+        if (fetchedProducts.length > 0) {
+          mergeFetchedProducts();
+        }
         console.error("Error loading GS1 products:", err);
         setError(
           "Failed to load products. Please check your connection or retry.",
