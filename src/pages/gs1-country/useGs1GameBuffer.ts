@@ -61,46 +61,73 @@ export function useGs1GameBuffer(
       setError(null);
 
       const targetQueryKey = `${targetPrefix}|${targetCountryFilter}|${targetCode ?? ""}`;
-      const capturedConfirmationCount = confirmationCountRef.current;
-      const startPage =
-        capturedConfirmationCount > acknowledgedConfirmationCountRef.current
-          ? 1
-          : targetPage;
-
-      try {
-        const {
-          products: newProducts,
-          nextPage,
-          hasMore: moreAvailable,
-        } = await fetchGs1Products({
-          prefix: targetPrefix,
-          countryFilter: targetCountryFilter,
-          page: startPage,
-          code: targetCode,
-          excludedCodes: reviewedCodesRef.current,
-        });
-
-        if (generation !== queryGenRef.current) return;
-
-        acknowledgedConfirmationCountRef.current = capturedConfirmationCount;
-        pageRef.current = nextPage;
+      const fetchedProducts: Gs1Product[] = [];
+      const mergeFetchedProducts = (moreAvailable?: boolean) => {
         setBufferState((prev) => {
           const existingItems =
             append && prev.queryKey === targetQueryKey ? prev.items : [];
-          const existingCodes = new Set(existingItems.map((p) => p.code));
-          const uniqueNew = newProducts.filter(
-            (p) =>
-              !existingCodes.has(p.code) &&
-              !reviewedCodesRef.current.has(p.code),
-          );
+          const seenCodes = new Set(existingItems.map((p) => p.code));
+          const uniqueNew = fetchedProducts.filter((p) => {
+            if (seenCodes.has(p.code) || reviewedCodesRef.current.has(p.code)) {
+              return false;
+            }
+            seenCodes.add(p.code);
+            return true;
+          });
           return {
             queryKey: targetQueryKey,
             items: [...existingItems, ...uniqueNew],
-            hasMore: moreAvailable,
+            hasMore:
+              moreAvailable ??
+              (prev.queryKey === targetQueryKey ? prev.hasMore : true),
           };
         });
+      };
+
+      try {
+        while (true) {
+          const capturedConfirmationCount = confirmationCountRef.current;
+          const startPage =
+            capturedConfirmationCount > acknowledgedConfirmationCountRef.current
+              ? 1
+              : targetPage;
+
+          const {
+            products: newProducts,
+            nextPage,
+            hasMore: moreAvailable,
+          } = await fetchGs1Products({
+            prefix: targetPrefix,
+            countryFilter: targetCountryFilter,
+            page: startPage,
+            code: targetCode,
+            excludedCodes: reviewedCodesRef.current,
+          });
+
+          if (generation !== queryGenRef.current) return;
+
+          fetchedProducts.push(...newProducts);
+
+          // A confirmation can move unseen products before a terminal page.
+          // Leave the count unacknowledged so the next fetch starts on page 1.
+          if (
+            !targetCode?.trim() &&
+            !moreAvailable &&
+            capturedConfirmationCount !== confirmationCountRef.current
+          ) {
+            continue;
+          }
+
+          acknowledgedConfirmationCountRef.current = capturedConfirmationCount;
+          pageRef.current = nextPage;
+          mergeFetchedProducts(moreAvailable);
+          break;
+        }
       } catch (err) {
         if (generation !== queryGenRef.current) return;
+        if (fetchedProducts.length > 0) {
+          mergeFetchedProducts();
+        }
         console.error("Error loading GS1 products:", err);
         setError(
           "Failed to load products. Please check your connection or retry.",
@@ -173,7 +200,7 @@ export function useGs1GameBuffer(
 
   const confirmSoldInCountry = React.useCallback(async () => {
     if (!currentProduct) return;
-    const capturedGen = queryGenRef.current;
+    const submittedQueryKey = activeQueryKey;
     const capturedCode = currentProduct.code;
     const capturedCountry = country;
 
@@ -200,7 +227,7 @@ export function useGs1GameBuffer(
       ]);
 
       setBufferState((prev) =>
-        queryGenRef.current === capturedGen
+        prev.queryKey === submittedQueryKey
           ? {
               ...prev,
               items: prev.items.filter((p) => p.code !== capturedCode),
@@ -210,7 +237,7 @@ export function useGs1GameBuffer(
     } finally {
       setIsSubmitting(false);
     }
-  }, [currentProduct, country]);
+  }, [activeQueryKey, currentProduct, country]);
 
   const rejectSoldInCountry = React.useCallback(() => {
     if (!currentProduct) return;
