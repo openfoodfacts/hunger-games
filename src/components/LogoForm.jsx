@@ -50,16 +50,14 @@ const useLogoForm = (value, type, request) => {
     });
   };
 
- const send = React.useCallback(async () => {
-  setIsSending(true);
-  try {
-    await request(getFormattedValues({ type: innerType, value: innerValue }));
-  } finally {
-    setIsSending(false);
-  }
-}, [request, innerType, innerValue]);
-
-
+  const send = React.useCallback(async () => {
+    setIsSending(true);
+    try {
+      await request(getFormattedValues({ type: innerType, value: innerValue }));
+    } finally {
+      setIsSending(false);
+    }
+  }, [request, innerType, innerValue]);
 
   const isDifferent =
     innerType !== type ||
