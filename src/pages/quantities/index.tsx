@@ -177,13 +177,20 @@ export default function QuantitiesPage() {
       {/* Top Banner */}
       <Paper
         elevation={0}
-        sx={{
+        sx={(theme) => ({
           p: { xs: 2, sm: 3 },
           mb: 3,
           borderRadius: 3,
-          background: "linear-gradient(135deg, #FFFDF7 0%, #FFF4E5 100%)",
-          border: "1px solid #FFE0B2",
-        }}
+          background:
+            theme.palette.mode === "dark"
+              ? "linear-gradient(135deg, rgba(255, 111, 0, 0.14) 0%, rgba(255, 111, 0, 0.06) 100%)"
+              : "linear-gradient(135deg, #FFFDF7 0%, #FFF4E5 100%)",
+          border: "1px solid",
+          borderColor:
+            theme.palette.mode === "dark"
+              ? "rgba(255, 167, 38, 0.3)"
+              : "#FFE0B2",
+        })}
       >
         <Stack
           direction={{ xs: "column", sm: "row" }}
@@ -211,7 +218,12 @@ export default function QuantitiesPage() {
                   variant="h4"
                   component="h1"
                   fontWeight={800}
-                  color="#341100"
+                  sx={(theme) => ({
+                    color:
+                      theme.palette.mode === "dark"
+                        ? "text.primary"
+                        : "#341100",
+                  })}
                 >
                   {t("quantities.title", "Weights & Quantities")}
                 </Typography>
@@ -290,7 +302,7 @@ export default function QuantitiesPage() {
                 {...params}
                 label={t("quantities.filter_warning", "Warning type")}
                 size="small"
-                sx={{ bgcolor: "white", borderRadius: 1 }}
+                sx={{ bgcolor: "background.paper", borderRadius: 1 }}
               />
             )}
             sx={{ flex: 1.5, minWidth: { xs: "100%", md: 320 } }}
@@ -312,7 +324,7 @@ export default function QuantitiesPage() {
                 {...params}
                 label={t("questions.filters.long_label.country", "Country")}
                 size="small"
-                sx={{ bgcolor: "white", borderRadius: 1 }}
+                sx={{ bgcolor: "background.paper", borderRadius: 1 }}
               />
             )}
             sx={{ flex: 1, minWidth: { xs: "100%", md: 220 } }}
@@ -344,7 +356,7 @@ export default function QuantitiesPage() {
             sx={{
               flex: 1,
               minWidth: { xs: "100%", md: 220 },
-              bgcolor: "white",
+              bgcolor: "background.paper",
               borderRadius: 1,
             }}
           />

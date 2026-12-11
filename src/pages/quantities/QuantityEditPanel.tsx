@@ -174,8 +174,10 @@ export default function QuantityEditPanel({
         <Typography
           variant="h6"
           fontWeight={800}
-          color="#341100"
-          sx={{ lineHeight: 1.25 }}
+          sx={(theme) => ({
+            lineHeight: 1.25,
+            color: theme.palette.mode === "dark" ? "text.primary" : "#341100",
+          })}
         >
           {product.product_name ||
             t("quantities.unnamed_product", "Unnamed product")}
@@ -273,7 +275,12 @@ export default function QuantityEditPanel({
           <Stack
             direction="row"
             spacing={2}
-            sx={{ mt: 1, pt: 1, borderTop: "1px dashed rgba(0,0,0,0.15)" }}
+            sx={{
+              mt: 1,
+              pt: 1,
+              borderTop: "1px dashed",
+              borderColor: "divider",
+            }}
           >
             <Box>
               <Typography variant="caption" color="text.secondary">
@@ -281,9 +288,15 @@ export default function QuantityEditPanel({
               </Typography>
               <Typography variant="body2" fontWeight={700}>
                 {product.quantity || (
-                  <span style={{ color: "#d32f2f", fontStyle: "italic" }}>
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    fontWeight={700}
+                    color="error.main"
+                    sx={{ fontStyle: "italic" }}
+                  >
                     {t("quantities.missing", "Not specified")}
-                  </span>
+                  </Typography>
                 )}
               </Typography>
             </Box>
@@ -364,7 +377,7 @@ export default function QuantityEditPanel({
               },
             }}
             sx={{
-              bgcolor: "white",
+              bgcolor: "background.paper",
               borderRadius: 1.5,
               "& .MuiOutlinedInput-root": {
                 fontWeight: 600,
@@ -432,7 +445,7 @@ export default function QuantityEditPanel({
                 placeholder="e.g. 30 g, 200 ml"
                 value={servingSizeInput}
                 onChange={(e) => setServingSizeInput(e.target.value)}
-                sx={{ bgcolor: "white", borderRadius: 1 }}
+                sx={{ bgcolor: "background.paper", borderRadius: 1 }}
               />
             </Box>
           </Collapse>
