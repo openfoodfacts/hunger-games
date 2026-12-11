@@ -2,7 +2,7 @@
   "home": {
     "game_selector": {
       "title": "¿A qué te gustaría jugar?",
-      "external_link": "External link",
+      "external_link": "Enlace externo",
       "cards": {
         "questions": {
           "title": "Preguntas",
@@ -13,12 +13,12 @@
           "description": "Encuentra todos los logotipos que coincidan con el que se muestra"
         },
         "green_score": {
-          "title": "Green-score",
+          "title": "Calificación Green",
           "description": "Anota las preguntas con el valor más alto"
         },
         "create_products": {
-          "title": "Create missing products",
-          "description": "Add products that are not in the database yet, over on Open Prices"
+          "title": "Crear productos faltantes",
+          "description": "Agrega productos que aún no estén en la base de datos, en Open Prices."
         }
       }
     },
@@ -29,12 +29,12 @@
       "contribution_details": "Descubre por qué es importante tu contribución"
     },
     "saved_filters": "Filtros guardados",
-    "saved_filters_delete": "Delete saved filter",
-    "saved_filters_delete_title": "Delete saved filter?",
+    "saved_filters_delete": "Eliminar filtro guardado",
+    "saved_filters_delete_title": "¿Eliminar filtro guardado?",
     "saved_filters_delete_description": "Este filtro guardado se eliminará de este dispositivo.",
     "saved_filters_delete_confirm": "Eliminar",
-    "saved_filters_pending": "{{count}} products waiting",
-    "saved_filters_pending_unknown": "Products waiting",
+    "saved_filters_pending": "{{count}} productos en espera",
+    "saved_filters_pending_unknown": "Productos en espera",
     "contribution_modal": {
       "title": "Tu colaboración es importante",
       "information": "<i>Los juegos del hambre</i> son el esfuerzo de aprovechar los resultados de nuestro OCR (reconocimiento óptico de caracteres) y de la inteligencia artificial. Al utilizar <i>Los juegos del hambre</i> de Open Food Facts, estás colaborando en la mejora de toda nuestra base de datos, además de ayudar a la comunidad a elegir mejor los alimentos que consume. Recopilamos tus anotaciones y las utilizamos para que Open Food Facts sea más exacto y eficaz.",
@@ -42,11 +42,11 @@
     },
     "statistics": {
       "title": "Estadísticas de {{userName}}:",
-      "title_without_name": "Your statistics",
+      "title_without_name": "Tus estadísticas",
       "empty_state": {
-        "title": "No contributions yet",
-        "description": "Your contribution statistics will appear here once you start helping improve Open Food Facts.",
-        "action": "Start contributing"
+        "title": "Todavía no hay contribuciones",
+        "description": "Tus estadísticas de contribución aparecerán aquí una vez que empieces a ayudar a mejorar Open Food Facts.",
+        "action": "Empezar a contribuir"
       },
       "editorCount": {
         "title": "Editor/a",
@@ -67,8 +67,8 @@
     "loading": "Cargando"
   },
   "image_viewer": {
-    "compressed": "Compressed",
-    "load_original": "Load original"
+    "compressed": "Comprimido",
+    "load_original": "Cargar original"
   },
   "questions": {
     "category": "categoría",
@@ -88,10 +88,10 @@
     "skip": "Omitir",
     "yes": "Sí",
     "no_questions_remaining": "No quedan preguntas",
-    "similar_questions": "Similar questions",
-    "no_similar_questions": "No similar questions",
-    "remaining_questions_count_one": "1 question remaining",
-    "remaining_questions_count_other": "{{count}} questions remaining",
+    "similar_questions": "Preguntas similares",
+    "no_similar_questions": "No hay preguntas similares",
+    "remaining_questions_count_one": "1 pregunta restante",
+    "remaining_questions_count_other": "{{count}} preguntas restantes",
     "an_error_occurred": "Se ha producido un error. Recarga la página, inténtalo más tarde o ponte en contacto con el equipo.",
     "countries": "Países",
     "view": "Ver",
@@ -104,8 +104,8 @@
     "last_annotations": "Últimas anotaciones",
     "remaining_annotations": "Preguntas restantes",
     "annotated_annotations": "Anotado",
-    "no_images": "No images available",
-    "no_additional_info": "No additional information",
+    "no_images": "No hay imágenes disponibles",
+    "no_additional_info": "No hay información adicional",
     "add_missing_info": "Añadir",
     "filters": {
       "active_filter_number": "+{{count}} filtros",
@@ -131,7 +131,7 @@
       },
       "placeholders": {
         "value": "Valor (Fanta, es:ecológico…)",
-        "country": "France, Germany, Japan, ...",
+        "country": "Francia, Alemania, Japón, ...",
         "brand": "Hacendado, Danone, Campofrío…",
         "campaign": "Campañas de anotación",
         "predictor": "detector de logotipos universal, expresiones regulares, ..."
@@ -155,7 +155,7 @@
         "share": "Compartir"
       },
       "share": {
-        "title": "Hunger Games filtered questions",
+        "title": "Preguntas filtradas de Hunger Games",
         "copied": "Enlace copiado"
       }
     },
@@ -226,13 +226,13 @@
   },
   "logos": {
     "dashboard": {
-      "title": "Logo dashboard",
-      "description": "Explore logo categories and help improve product data.",
+      "title": "Panel de logotipo",
+      "description": "Explora las categorías de logotipos y ayuda a mejorar los datos de los productos.",
       "category": "Categoría",
       "categories": "Categorías",
-      "logo_count_one": "{{count}} logo",
-      "logo_count_other": "{{count}} logos",
-      "more_info": "More info",
+      "logo_count_one": "{{count}} logotipo",
+      "logo_count_other": "{{count}} logotipos",
+      "more_info": "Más información",
       "questions": "Preguntas",
       "search": "Buscar"
     },
@@ -280,8 +280,8 @@
       "title": "Búsqueda de logotipos",
       "description": "Selecciona el logotipo que quieres buscar, y atrápalos todos. Por cada logotipo que anotes, buscaremos a sus vecinos para que no pares de anotar. (Presiona Mayús para seleccionar una serie de logotipos).",
       "ref_logos": "Logotipos de referencia (ya han sido registrados con este valor)",
-      "annotation_count_one": "Already {{formattedCount}} annotation. You can come back to this logo in a few days if you don't find any matching logos.",
-      "annotation_count_other": "Already {{formattedCount}} annotations. You can come back to this logo in a few days if you don't find any matching logos.",
+      "annotation_count_one": "Ya existe {{formattedCount}} anotación. Puedes volver a este logotipo en unos días si no encuentras ninguno que coincida.",
+      "annotation_count_other": "Ya existen {{formattedCount}} anotaciones. Puedes volver a este logotipo en unos días si no encuentras ningún logotipo que coincida.",
       "remaining": "Queda por anotar",
       "select_all": "Seleccionar todo",
       "unselect_all": "Deseleccionar todo"
