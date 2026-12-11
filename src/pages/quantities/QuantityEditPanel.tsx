@@ -173,8 +173,8 @@ export default function QuantityEditPanel({
       <Box>
         <Typography
           variant="h6"
-          fontWeight={800}
           sx={(theme) => ({
+            fontWeight: 800,
             lineHeight: 1.25,
             color: theme.palette.mode === "dark" ? "text.primary" : "#341100",
           })}
@@ -186,8 +186,7 @@ export default function QuantityEditPanel({
         <Typography
           variant="body2"
           color="text.secondary"
-          fontWeight={500}
-          sx={{ mt: 0.5 }}
+          sx={{ fontWeight: 500, mt: 0.5 }}
         >
           {product.brands ||
             t("quantities.unspecified_brand", "Unspecified brand")}
@@ -196,10 +195,12 @@ export default function QuantityEditPanel({
         <Stack
           direction="row"
           spacing={1}
-          alignItems="center"
-          sx={{ mt: 1.5 }}
-          flexWrap="wrap"
-          gap={1}
+          sx={{
+            mt: 1.5,
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 1,
+          }}
         >
           <Chip
             label={product.code}
@@ -248,7 +249,7 @@ export default function QuantityEditPanel({
           "& .MuiAlert-message": { width: "100%" },
         }}
       >
-        <Typography variant="subtitle2" fontWeight={700}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
           {t("quantities.detected_issue", "Issue detected on this product:")}
         </Typography>
 
@@ -286,14 +287,13 @@ export default function QuantityEditPanel({
               <Typography variant="caption" color="text.secondary">
                 {t("quantities.current_quantity", "Current quantity:")}
               </Typography>
-              <Typography variant="body2" fontWeight={700}>
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>
                 {product.quantity || (
                   <Typography
                     component="span"
                     variant="body2"
-                    fontWeight={700}
                     color="error.main"
-                    sx={{ fontStyle: "italic" }}
+                    sx={{ fontWeight: 700, fontStyle: "italic" }}
                   >
                     {t("quantities.missing", "Not specified")}
                   </Typography>
@@ -306,7 +306,7 @@ export default function QuantityEditPanel({
                 <Typography variant="caption" color="text.secondary">
                   {t("quantities.current_serving", "Current serving size:")}
                 </Typography>
-                <Typography variant="body2" fontWeight={700}>
+                <Typography variant="body2" sx={{ fontWeight: 700 }}>
                   {product.serving_size}
                 </Typography>
               </Box>
@@ -318,18 +318,22 @@ export default function QuantityEditPanel({
       {/* Smart suggestions if available */}
       {smartSuggestions.length > 0 && (
         <Box sx={{ p: 1.5, bgcolor: "action.hover", borderRadius: 2 }}>
-          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{ alignItems: "center", mb: 1 }}
+          >
             <AutoFixHighIcon fontSize="small" color="primary" />
             <Typography
               variant="caption"
-              fontWeight={700}
               color="text.secondary"
+              sx={{ fontWeight: 700 }}
             >
               {t("quantities.suggestions", "Automatic suggestions:")}
             </Typography>
           </Stack>
 
-          <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
+          <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
             {smartSuggestions.map((sug) => (
               <Chip
                 key={sug}
@@ -352,7 +356,7 @@ export default function QuantityEditPanel({
         sx={{ display: "flex", flexDirection: "column", gap: 2 }}
       >
         <Box>
-          <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
             {t(
               "quantities.enter_quantity",
               "Enter the exact quantity (net weight or volume):",
@@ -391,9 +395,7 @@ export default function QuantityEditPanel({
         <Stack
           direction="row"
           spacing={0.75}
-          alignItems="center"
-          flexWrap="wrap"
-          gap={0.5}
+          sx={{ alignItems: "center", flexWrap: "wrap", gap: 0.5 }}
         >
           <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5 }}>
             {t("quantities.append_unit", "Add a unit:")}

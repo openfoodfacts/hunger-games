@@ -127,13 +127,13 @@ export default function QuantityPhotoViewer({
           bgcolor: "action.hover",
         }}
       >
-        <Typography variant="subtitle2" fontWeight={700}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
           {currentImage?.label ||
             t("quantities.packaging_photo", "Product photos")}
           {images.length > 0 && ` (${activeIndex + 1}/${images.length})`}
         </Typography>
 
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Tooltip
             title={t(
               "quantities.zoom_hint",
@@ -143,8 +143,7 @@ export default function QuantityPhotoViewer({
             <Stack
               direction="row"
               spacing={0.5}
-              alignItems="center"
-              sx={{ opacity: 0.7 }}
+              sx={{ alignItems: "center", opacity: 0.7 }}
             >
               <ZoomInIcon fontSize="small" />
               <Typography
@@ -230,7 +229,7 @@ export default function QuantityPhotoViewer({
             )}
           </>
         ) : (
-          <Stack alignItems="center" spacing={1} color="white">
+          <Stack spacing={1} sx={{ alignItems: "center", color: "white" }}>
             <ErrorOutlineIcon sx={{ fontSize: 48, opacity: 0.5 }} />
             <Typography variant="body2" sx={{ opacity: 0.8 }}>
               {t(

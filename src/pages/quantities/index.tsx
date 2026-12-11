@@ -201,7 +201,7 @@ export default function QuantitiesPage() {
           }}
         >
           <Box>
-            <Stack direction="row" spacing={1.5} alignItems="center">
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
               <Box
                 sx={{
                   bgcolor: "#FF6F00",
@@ -217,8 +217,8 @@ export default function QuantitiesPage() {
                 <Typography
                   variant="h4"
                   component="h1"
-                  fontWeight={800}
                   sx={(theme) => ({
+                    fontWeight: 800,
                     color:
                       theme.palette.mode === "dark"
                         ? "text.primary"
@@ -240,8 +240,7 @@ export default function QuantitiesPage() {
           <Stack
             direction="row"
             spacing={1.5}
-            flexWrap="wrap"
-            alignItems="center"
+            sx={{ flexWrap: "wrap", alignItems: "center" }}
           >
             <Chip
               icon={<CheckCircleIcon />}
@@ -430,7 +429,7 @@ export default function QuantitiesPage() {
           <CheckCircleIcon
             sx={{ fontSize: 64, color: "success.main", mb: 2 }}
           />
-          <Typography variant="h5" fontWeight={700} gutterBottom>
+          <Typography variant="h5" sx={{ fontWeight: 700 }} gutterBottom>
             {t("quantities.empty_title", "Well done! No products left to fix.")}
           </Typography>
           <Typography
