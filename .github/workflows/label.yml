@@ -6,18 +6,14 @@
 # https://github.com/actions/labeler
 
 name: Labeler
+
 on:
   - pull_request_target
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   label:
-    runs-on: ubuntu-slim
-    #if: github.event.pull_request.head.repo.full_name == github.repository
-    #if: ${{ github.repository_owner == 'openfoodfacts' }}
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/labeler@v7
-        with:
-          repo-token: "${{ secrets.GITHUB_TOKEN }}"
+    uses: openfoodfacts/.github/.github/workflows/label.yml@d5f227d313a208f5eb95043281f03aa9574ddc63 # openfoodfacts/.github#96

@@ -1,26 +1,13 @@
 name: Top issues action.
-#on:
-#  schedule:
-#  - cron:  '0 0 */1 * *'
+
 on:
   issues:
     types: [opened, transferred]
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   ShowAndLabelTopIssues:
-    name: Display and label top issues.
-    runs-on: ubuntu-slim
-    steps:
-      - name: Run top issues action
-        uses: rickstaa/top-issues-action@v1
-        env:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          label: true
-          dashboard: true
-          dashboard_show_total_reactions: true
-          top_issues: true
-          dashboard_title: 👍 Top Issues Dashboard
-          top_bugs: true
-          top_features: true
-          top_pull_requests: true
+    uses: openfoodfacts/.github/.github/workflows/top-issues.yml@d5f227d313a208f5eb95043281f03aa9574ddc63 # openfoodfacts/.github#96
