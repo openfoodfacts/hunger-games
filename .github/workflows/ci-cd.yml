@@ -41,14 +41,9 @@ jobs:
       - name: Run linters
         run: yarn lint
 
-  build-and-deploy:
-    name: Build and Deploy
+  build:
+    name: Build
     runs-on: ubuntu-latest
-
-    # Allow deployment to GitHub Pages
-    permissions:
-      pages: write
-      id-token: write
 
     steps:
       - uses: actions/checkout@v7
@@ -84,7 +79,22 @@ jobs:
         with:
           path: "dist"
 
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+
+    # Allow deployment to GitHub Pages
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to github pages 🚀
-        if: github.ref == 'refs/heads/master'
         id: deployment
         uses: actions/deploy-pages@v5
