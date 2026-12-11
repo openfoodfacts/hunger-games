@@ -3495,7 +3495,7 @@ __metadata:
     eslint-plugin-react-refresh: "npm:^0.5.7"
     globals: "npm:^17.13.0"
     husky: "npm:^9.1.7"
-    i18next: "npm:^27.2.2"
+    i18next: "npm:^27.2.10"
     i18next-resources-to-backend: "npm:^1.2.3"
     knip: "npm:^6.43.0"
     lodash-es: "npm:^4.18.1"
@@ -3533,15 +3533,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.2":
-  version: 27.2.2
-  resolution: "i18next@npm:27.2.2"
+"i18next@npm:^27.2.10":
+  version: 27.2.10
+  resolution: "i18next@npm:27.2.10"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/367c2903f6fee4a50a1d5854629634c6c1a4e982f09a88fac77a66405e5ba90c9d62e637597458da203b8045be560f04ca5e3904b22e129e0802b08814ba2dbb
+  checksum: 10/7681994a1ff901b3ee6aed9eaf29440f177813a1b17c43b5ec95f55cd7bfad03a9345dbfdd12f1ed3cac84e9c6dfaccee8c3c10041f0e1a9fd2970add1016d98
   languageName: node
   linkType: hard
 
