@@ -25,7 +25,7 @@ import LoginContext from "../../contexts/login";
 import off from "../../off";
 import { OFF_URL } from "../../const";
 import countries from "../../assets/countries.json";
-import Loader from "../loader";
+import Loader from "../../components/Loader";
 import QuantityPhotoViewer from "./QuantityPhotoViewer";
 import QuantityEditPanel from "./QuantityEditPanel";
 import useQuantityData from "./useQuantityData";
