@@ -137,11 +137,12 @@ export default function TaxonomyAutoSelect(props: TaxonomyAutoSelectProps) {
             }
           }}
           helperText={
-            showKey && value
+            (typeof other.helperText === "string" && other.helperText) ||
+            (showKey && value
               ? selectedValue && selectedValue.text === value
                 ? ""
                 : `⚠️ unknown: "${value}"`
-              : ""
+              : "")
           }
         />
       )}
