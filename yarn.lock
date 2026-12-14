@@ -3496,7 +3496,7 @@ __metadata:
     globals: "npm:^17.13.0"
     husky: "npm:^9.1.7"
     i18next: "npm:^27.2.10"
-    i18next-resources-to-backend: "npm:^1.2.3"
+    i18next-resources-to-backend: "npm:^1.3.0"
     knip: "npm:^6.43.0"
     lodash-es: "npm:^4.18.1"
     prettier: "npm:^3.9.10"
@@ -3524,12 +3524,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next-resources-to-backend@npm:^1.2.3":
-  version: 1.2.3
-  resolution: "i18next-resources-to-backend@npm:1.2.3"
+"i18next-resources-to-backend@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "i18next-resources-to-backend@npm:1.3.0"
   dependencies:
     "@babel/runtime": "npm:^7.23.2"
-  checksum: 10/6f7e47a09861cba52eb79e84ffab89ce2e7b8841949442090bc4dd4e3024efb5a8bebb105acefe410abf015245162c52ba61525397f646d67507655387b25d34
+  checksum: 10/ee57b8fdf52d7b29a52328a952436c18abcd4e3a6e8c3b3fcdb900f2d7d72e5ebbfc43a4918364e8fb02823e1906bf54c42310754e95d1e9c484b46b851a61be
   languageName: node
   linkType: hard
 
