@@ -2,7 +2,7 @@ name: "Labeler"
 
 on:
   schedule:
-    - cron: '43 1,13 * * *'
+    - cron: "43 1,13 * * *"
   workflow_dispatch:
 
 concurrency:
