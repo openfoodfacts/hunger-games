@@ -2,16 +2,15 @@ name: Add PRs to the new Hunger Games GitHub Project
 
 on:
   schedule:
-    - cron: '25 0,12 * * *'
+    - cron: "25 0,12 * * *"
   workflow_dispatch:
     inputs:
       lookback_hours:
-        description: 'How many hours back to sync updated issues and PRs'
+        description: "How many hours back to sync updated issues and PRs"
         required: false
-        default: '24'
+        default: "24"
         type: string
 jobs:
-
   sync-to-projects:
     name: Sync recent issues and PRs to GitHub projects
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
