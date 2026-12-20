@@ -1084,9 +1084,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openfoodfacts/openfoodfacts-webcomponents@npm:^1.18.3":
-  version: 1.18.3
-  resolution: "@openfoodfacts/openfoodfacts-webcomponents@npm:1.18.3"
+"@openfoodfacts/openfoodfacts-webcomponents@npm:^1.21.0":
+  version: 1.21.0
+  resolution: "@openfoodfacts/openfoodfacts-webcomponents@npm:1.21.0"
   dependencies:
     "@lit-labs/signals": "npm:^0.3.0"
     "@lit/localize": "npm:^0.12.2"
@@ -1096,9 +1096,8 @@ __metadata:
     diff: "npm:^9.0.0"
     dompurify: "npm:^3.2.6"
     lit: "npm:^3.3.0"
-    lit-html: "npm:^3.3.0"
     marked: "npm:^18.0.3"
-  checksum: 10/734e6db5c839cbe88cdc3436b00a10e982ffbdc0b4a43326aa7e170faf9a45bd718552913dbb81f60a7dc42323572c3bd8cb98a1c95b83032a075e14c1dda708
+  checksum: 10/61daa5e14dcc341283fdec82c468527fe27dc97c75a4218993367903709f4ece503464cd9a4e2ad2bb10cf2aaa2bdfd94b156f632ae0aaf957aaf2b1ee5655e6
   languageName: node
   linkType: hard
 
@@ -3445,7 +3444,7 @@ __metadata:
     "@mui/system": "npm:^9.6.0"
     "@mui/x-data-grid": "npm:^9.18.0"
     "@openfoodfacts/openfoodfacts-nodejs": "npm:2.0.0-alpha.36"
-    "@openfoodfacts/openfoodfacts-webcomponents": "npm:^1.18.3"
+    "@openfoodfacts/openfoodfacts-webcomponents": "npm:^1.21.0"
     "@reactour/tour": "npm:^3.8.0"
     "@tanstack/react-query": "npm:^5.108.7"
     "@types/lodash-es": "npm:^4"
