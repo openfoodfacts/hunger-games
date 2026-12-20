@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 export const setUrlParams = (parameters, defaultParameters) => {
   const newRelativePathQuery = `${
@@ -8,9 +8,13 @@ export const setUrlParams = (parameters, defaultParameters) => {
   window.history.pushState(null, "", newRelativePathQuery);
 };
 
-export const getDefaultizedUrlParams = (defaultParameters, synonyms = {}) => {
+export const getDefaultizedUrlParams = (
+  defaultParameters,
+  synonyms = {},
+  currentSearch = window.location.search,
+) => {
   const parameters = { ...defaultParameters };
-  const urlParams = new URLSearchParams(window.location.search);
+  const urlParams = new URLSearchParams(currentSearch);
   Object.keys(defaultParameters).forEach((key) => {
     const value = urlParams.get(key);
     if (value !== null && JSON.stringify(defaultParameters[key]) !== value) {
@@ -46,8 +50,9 @@ export const getDefaultizedUrlParams = (defaultParameters, synonyms = {}) => {
 export const convertObjectParamsToUrlParams = (
   parameters,
   defaultParameters,
+  currentSearch = window.location.search,
 ) => {
-  const urlParams = new URLSearchParams(window.location.search);
+  const urlParams = new URLSearchParams(currentSearch);
 
   Object.keys(parameters).forEach((key) => {
     if (
@@ -81,18 +86,20 @@ export const convertObjectParamsToUrlParams = (
  * @returns [state, setState]
  */
 const useUrlParams = (defaultParams, synonyms) => {
-  const { search } = useLocation();
-  const sourceKey = `${search}:${JSON.stringify(defaultParams)}:${JSON.stringify(
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+  const paramsSignature = `${JSON.stringify(defaultParams)}:${JSON.stringify(
     synonyms,
   )}`;
+  const sourceKey = `${search}:${paramsSignature}`;
   const [parameterState, setParameterState] = React.useState(() => ({
     sourceKey,
-    parameters: getDefaultizedUrlParams(defaultParams, synonyms),
+    parameters: getDefaultizedUrlParams(defaultParams, synonyms, search),
   }));
   const parameters =
     parameterState.sourceKey === sourceKey
       ? parameterState.parameters
-      : getDefaultizedUrlParams(defaultParams, synonyms);
+      : getDefaultizedUrlParams(defaultParams, synonyms, search);
 
   const updateParameters = React.useCallback(
     (modifier) => {
@@ -102,10 +109,21 @@ const useUrlParams = (defaultParams, synonyms) => {
       } else {
         newParams = modifier;
       }
-      setParameterState({ sourceKey, parameters: newParams });
-      setUrlParams(newParams, defaultParams);
+      const nextQuery = convertObjectParamsToUrlParams(
+        newParams,
+        defaultParams,
+        search,
+      );
+      const nextSearch = nextQuery ? `?${nextQuery}` : "";
+      setParameterState({
+        sourceKey: `${nextSearch}:${paramsSignature}`,
+        parameters: newParams,
+      });
+      if (nextSearch !== search) {
+        void navigate({ pathname, search: nextSearch });
+      }
     },
-    [parameters, defaultParams, sourceKey],
+    [parameters, defaultParams, paramsSignature, search, pathname, navigate],
   );
   return [parameters, updateParameters];
 };
