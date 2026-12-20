@@ -6,13 +6,13 @@ permissions:
   pull-requests: write
 on:
   schedule:
-    - cron: '25 0,12 * * *'
+    - cron: "25 0,12 * * *"
   workflow_dispatch:
     inputs:
       lookback_hours:
-        description: 'How many hours back to sync updated issues and PRs'
+        description: "How many hours back to sync updated issues and PRs"
         required: false
-        default: '24'
+        default: "24"
         type: string
   issues:
     types:
