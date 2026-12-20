@@ -24,7 +24,7 @@
     },
     "account_band": {
       "title": "想要讓您的貢獻有所價值嗎？在Open Food Facts上創建帳戶或登入吧！",
-      "log_in": "用戶名",
+      "log_in": "Login",
       "sign_up": "註冊",
       "contribution_details": "了解為何您的貢獻很重要"
     },
@@ -32,7 +32,7 @@
     "saved_filters_delete": "Delete saved filter",
     "saved_filters_delete_title": "Delete saved filter?",
     "saved_filters_delete_description": "This saved filter will be removed from this device.",
-    "saved_filters_delete_confirm": "删除",
+    "saved_filters_delete_confirm": "刪除",
     "saved_filters_pending": "{{count}} products waiting",
     "saved_filters_pending_unknown": "Products waiting",
     "contribution_modal": {
@@ -106,7 +106,7 @@
     "annotated_annotations": "已注解",
     "no_images": "No images available",
     "no_additional_info": "No additional information",
-    "add_missing_info": "加入产品",
+    "add_missing_info": "新增",
     "filters": {
       "active_filter_number": "+{{count}} 篩選器",
       "active_filter_number_one": "+{{count}} 篩選器",
@@ -152,7 +152,7 @@
         "edit": "編輯篩選器",
         "cancel": "取消",
         "apply": "套用",
-        "share": "推荐给好友"
+        "share": "分享"
       },
       "share": {
         "title": "Hunger Games filtered questions",
@@ -164,7 +164,7 @@
     "flag": "Something wrong? Report/flag the image!",
     "unflag": "Unflag the image",
     "reset_filters": "Reset filters",
-    "log_in": "用戶名",
+    "log_in": "Login",
     "sign_up": "註冊",
     "login_title": "Make your annotation count",
     "login_description": "You are not currently logged into Open Food Facts. To get your answers directly applied to products, and associated to your account, consider logging in to your Open Food Facts account, or creating one",
@@ -248,7 +248,7 @@
     "label": "標籤",
     "brand": "品牌",
     "packager_code": "包裝商代碼",
-    "packaging": "包装",
+    "packaging": "Packaging",
     "qr_code": "QR 代碼",
     "category": "分類",
     "nutrition_label": "營養標示貼標",
