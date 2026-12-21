@@ -2486,7 +2486,7 @@ const UNTYPED_LOGOS = {
   "en:utz-certified-coffee": {
     tag: "en:utz-certified-coffee",
     label: "UTZ Certified Coffee",
-    logo: `${ROBOTOFF_API_URL}/images/crop?image_url=${OFF_IMAGE_URL}/405/648/930/0786/4.jpg&y_min=0.815474033&x_min=0.15114665&y_max=0.905039787&x_max=0.31996`,
+    logo: `${ROBOTOFF_API_URL}/images/crop?image_url=${OFF_IMAGE_URL}/20915902/1.jpg&y_min=0.36047276854515076&x_min=0.014185244217514992&y_max=0.5333107113838196&x_max=0.17912568151950836`,
     type: "label",
   },
   // CO2
