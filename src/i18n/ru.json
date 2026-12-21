@@ -18,7 +18,7 @@
         },
         "create_products": {
           "title": "Создать недостающие продукты",
-          "description": "Add products that are not in the database yet, over on Open Prices"
+          "description": "Добавьте товары, которых еще нет в базе данных, на Open Prices"
         }
       }
     },
@@ -33,8 +33,8 @@
     "saved_filters_delete_title": "Удалить сохраненный фильтр?",
     "saved_filters_delete_description": "Сохраненный фильтр будет удален с данного устройства. ",
     "saved_filters_delete_confirm": "Удалить",
-    "saved_filters_pending": "{{count}} products waiting",
-    "saved_filters_pending_unknown": "Products waiting",
+    "saved_filters_pending": "{{count}} товаров в ожидании",
+    "saved_filters_pending_unknown": "Товары в ожидании",
     "contribution_modal": {
       "title": "Ваш вклад имеет значение",
       "information": "«Голодные игры» — это попытка использовать результаты OCR и искусственного интеллекта. Когда вы используете «Голодные игры» от Open Food Facts, вы улучшаете всю нашу базу данных, что помогает сообществу делать лучший выбор продуктов питания. Мы собираем ваши аннотации и используем их, чтобы сделать Open Food Facts более точным и эффективным.",
@@ -44,9 +44,9 @@
       "title": "Статистика {{userName}}:",
       "title_without_name": "Ваша статистика",
       "empty_state": {
-        "title": "No contributions yet",
-        "description": "Your contribution statistics will appear here once you start helping improve Open Food Facts.",
-        "action": "Start contributing"
+        "title": "Пока нет внесенных данных",
+        "description": "Статистика вашего вклада появится здесь, как только вы начнете помогать улучшать Open Food Facts.",
+        "action": "Внесите свой вклад!"
       },
       "editorCount": {
         "title": "Редактор",
@@ -91,7 +91,7 @@
     "similar_questions": "Похожие вопросы",
     "no_similar_questions": "Нет похожих вопросов",
     "remaining_questions_count_one": "Остался 1 вопрос",
-    "remaining_questions_count_other": "{{count}} questions remaining",
+    "remaining_questions_count_other": "{{count}} оставшихся вопросов",
     "an_error_occurred": "Произошла ошибка. Пожалуйста, перезагрузите страницу, попробуйте позже или свяжитесь с командой.",
     "countries": "Страны",
     "view": "Вид",
@@ -131,7 +131,7 @@
       },
       "placeholders": {
         "value": "Ценность(фанта, en:organic)",
-        "country": "France, Germany, Japan, ...",
+        "country": "Франция, Германия, Япония ...",
         "brand": "Auchan, Danone, Herta, ...",
         "campaign": "Аннотационные кампании",
         "predictor": "universal-logo-detector, regex, ..."
@@ -155,7 +155,7 @@
         "share": "Поделиться"
       },
       "share": {
-        "title": "Hunger Games filtered questions",
+        "title": "Hunger Games: отфильтрованные вопросы",
         "copied": "Ссылка скопирована"
       }
     },
@@ -226,13 +226,13 @@
   },
   "logos": {
     "dashboard": {
-      "title": "Logo dashboard",
-      "description": "Explore logo categories and help improve product data.",
+      "title": "Панель управления с логотипом",
+      "description": "Изучите категории логотипов и помогите улучшить данные о продуктах.",
       "category": "Категория",
       "categories": "Категории",
-      "logo_count_one": "{{count}} logo",
-      "logo_count_other": "{{count}} logos",
-      "more_info": "More info",
+      "logo_count_one": "{{count}} логотип",
+      "logo_count_other": "{{count}} логотипов",
+      "more_info": "Подробнее",
       "questions": "Вопросы",
       "search": "Поиск"
     },
@@ -280,8 +280,8 @@
       "title": "Поиск логотипа",
       "description": "Выберите логотип, который вы хотите найти, и поехали их всех ловить. Для каждого логотипа, который вы аннотируете, мы найдем его соседей, так что вы можете никогда не остановиться аннотировать. (Нажмите Shift, чтобы выбрать диапазон логотипов)",
       "ref_logos": "Ссылочные логотипы (логотип уже аннотирован этим значением)",
-      "annotation_count_one": "Already {{formattedCount}} annotation. You can come back to this logo in a few days if you don't find any matching logos.",
-      "annotation_count_other": "Already {{formattedCount}} annotations. You can come back to this logo in a few days if you don't find any matching logos.",
+      "annotation_count_one": "Уже {{formattedCount}} пометок. Вы можете вернуться к этому логотипу через несколько дней, если вы не найдете подходящие.",
+      "annotation_count_other": "Уже {{formattedCount}} пометок. Вы можете вернуться к этому логотипу через несколько дней, если не найдете подходящие логотипы.",
       "remaining": "Осталось прокомментировать",
       "select_all": "Выбрать все",
       "unselect_all": "Отменить выбор"
