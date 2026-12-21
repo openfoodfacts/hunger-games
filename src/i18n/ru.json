@@ -17,7 +17,7 @@
           "description": "Аннотируйте вопросы с наивысшим значением"
         },
         "create_products": {
-          "title": "Create missing products",
+          "title": "Создать недостающие продукты",
           "description": "Add products that are not in the database yet, over on Open Prices"
         }
       }
@@ -29,9 +29,9 @@
       "contribution_details": "Узнайте, почему ваш вклад имеет важное значение"
     },
     "saved_filters": "Сохраненные фильтры",
-    "saved_filters_delete": "Delete saved filter",
-    "saved_filters_delete_title": "Delete saved filter?",
-    "saved_filters_delete_description": "This saved filter will be removed from this device.",
+    "saved_filters_delete": "Удалить сохраненный фильтр",
+    "saved_filters_delete_title": "Удалить сохраненный фильтр?",
+    "saved_filters_delete_description": "Сохраненный фильтр будет удален с данного устройства. ",
     "saved_filters_delete_confirm": "Удалить",
     "saved_filters_pending": "{{count}} products waiting",
     "saved_filters_pending_unknown": "Products waiting",
@@ -42,7 +42,7 @@
     },
     "statistics": {
       "title": "Статистика {{userName}}:",
-      "title_without_name": "Your statistics",
+      "title_without_name": "Ваша статистика",
       "empty_state": {
         "title": "No contributions yet",
         "description": "Your contribution statistics will appear here once you start helping improve Open Food Facts.",
