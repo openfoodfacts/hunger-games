@@ -235,6 +235,12 @@ const ResponsiveAppBar = () => {
   const countrySelector = (
     <Box
       data-welcome-tour="country"
+      // Inside the menu, typing would jump to other items. Escape and Tab still close it.
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" && event.key !== "Tab") {
+          event.stopPropagation();
+        }
+      }}
       sx={{
         display: "flex",
         alignItems: "center",
