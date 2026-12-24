@@ -26,6 +26,8 @@ import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import InsightsIcon from "@mui/icons-material/Insights";
 import AppsIcon from "@mui/icons-material/Apps";
+import { useTheme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
 
 import Collapse from "@mui/material/Collapse";
 import List from "@mui/material/List";
@@ -194,6 +196,9 @@ const NavBrand = ({ compact = false }: { compact?: boolean }) => {
 
 const ResponsiveAppBar = () => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
+  const [wasDesktop, setWasDesktop] = React.useState(isDesktop);
   const [anchorElNav, setAnchorElNav] = React.useState<HTMLElement | null>(
     null,
   );
@@ -225,6 +230,11 @@ const ResponsiveAppBar = () => {
     setAnchorElNav(null);
     setGroupMenu(null);
   };
+  // Close any open menu when the layout changes, since its button gets hidden
+  if (isDesktop !== wasDesktop) {
+    setWasDesktop(isDesktop);
+    closeNavigation();
+  }
   const openLogin = () =>
     void (async () => {
       if (!(await refresh())) {
@@ -424,7 +434,21 @@ const ResponsiveAppBar = () => {
                 </MenuItem>
               )}
               <Divider />
-              {countrySelector}
+              {/* A menu item, so the arrow keys can reach it. Enter moves to the search input. */}
+              <MenuItem
+                aria-label={t("menu.country", { defaultValue: "Country" })}
+                disableRipple
+                onClick={(event) => {
+                  const input = event.currentTarget.querySelector("input");
+                  if (input && event.target === event.currentTarget) {
+                    input.focus();
+                    input.select();
+                  }
+                }}
+                sx={{ px: "0 !important", py: 0 }}
+              >
+                {countrySelector}
+              </MenuItem>
               <MenuItem
                 component={Link as React.ElementType}
                 to="/settings"
