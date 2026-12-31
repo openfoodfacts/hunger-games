@@ -25,7 +25,7 @@ declare namespace React {
         HTMLElement
       >;
       "robotoff-ingredient-detection": React.DetailedHTMLProps<
-        React.HTMLAttributes<HTMLElement>,
+        React.HTMLAttributes<HTMLElement> & { campaigns?: string },
         HTMLElement
       >;
       "donation-banner": React.DetailedHTMLProps<
