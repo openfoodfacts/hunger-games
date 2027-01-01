@@ -82,7 +82,7 @@ const FailedReferecnceLogos = ({ type, value }) => {
   );
 };
 
-export default function LogoSearch() {
+function LogoDeepSearchContent({ searchState, setSearchState }) {
   const { t, i18n } = useTranslation();
 
   const [annotatedLogos, setAnnotatedLogos] = React.useState([]);
@@ -90,12 +90,6 @@ export default function LogoSearch() {
   const [logosToAnnotate, setLogosToAnnotate] = React.useState([]);
   // TODO: allows to fetch more when reaching data limit
   const [searchCount] = React.useState(DEFAULT_COUNT);
-  const [searchState, setSearchState] = useUrlParams(
-    { type: "", value: "" },
-    {
-      value: ["valueTag", "value_tag"],
-    },
-  );
   const pageSize = 50;
   const [page, setPage] = React.useState(1);
   const [isLoadingAnnotatedLogos, setIsLoadingAnnotatedLogos] =
@@ -104,10 +98,10 @@ export default function LogoSearch() {
     React.useState(false);
 
   const setNewSearchState = ({ type, value }) => {
-    setSearchState(DEFAULT_COUNT);
     setAnnotatedLogos([]);
     setAnnotationCount(null);
     setLogosToAnnotate([]);
+    setPage(1);
     setSearchState({ type, value });
   };
 
@@ -436,5 +430,22 @@ export default function LogoSearch() {
         />
       </Box>
     </React.Suspense>
+  );
+}
+
+export default function LogoDeepSearch() {
+  const [searchState, setSearchState] = useUrlParams(
+    { type: "", value: "" },
+    {
+      value: ["valueTag", "value_tag"],
+    },
+  );
+
+  return (
+    <LogoDeepSearchContent
+      key={`${searchState.type}:${searchState.value}`}
+      searchState={searchState}
+      setSearchState={setSearchState}
+    />
   );
 }

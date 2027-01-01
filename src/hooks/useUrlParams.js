@@ -88,18 +88,25 @@ export const convertObjectParamsToUrlParams = (
 const useUrlParams = (defaultParams, synonyms) => {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const paramsSignature = `${JSON.stringify(defaultParams)}:${JSON.stringify(
-    synonyms,
-  )}`;
+  const defaultParamsString = JSON.stringify(defaultParams);
+  const synonymsString = JSON.stringify(synonyms);
+  const paramsSignature = `${defaultParamsString}:${synonymsString}`;
   const sourceKey = `${search}:${paramsSignature}`;
+  const urlParameters = React.useMemo(() => {
+    const parsedDefaults = defaultParamsString
+      ? JSON.parse(defaultParamsString)
+      : {};
+    const parsedSynonyms = synonymsString ? JSON.parse(synonymsString) : {};
+    return getDefaultizedUrlParams(parsedDefaults, parsedSynonyms, search);
+  }, [defaultParamsString, synonymsString, search]);
   const [parameterState, setParameterState] = React.useState(() => ({
     sourceKey,
-    parameters: getDefaultizedUrlParams(defaultParams, synonyms, search),
+    parameters: urlParameters,
   }));
   const parameters =
     parameterState.sourceKey === sourceKey
       ? parameterState.parameters
-      : getDefaultizedUrlParams(defaultParams, synonyms, search);
+      : urlParameters;
 
   const updateParameters = React.useCallback(
     (modifier) => {
