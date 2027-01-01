@@ -2,7 +2,7 @@
   "home": {
     "game_selector": {
       "title": "你喜歡玩什麼遊戲？",
-      "external_link": "External link",
+      "external_link": "外部連結",
       "cards": {
         "questions": {
           "title": "常見問題",
@@ -13,12 +13,12 @@
           "description": "請找出所有與給出標識相匹配的標識"
         },
         "green_score": {
-          "title": "Green-score",
-          "description": "Annotate the questions with the highest value"
+          "title": "Green-Score",
+          "description": "標註最有價值的問題"
         },
         "create_products": {
-          "title": "Create missing products",
-          "description": "Add products that are not in the database yet, over on Open Prices"
+          "title": "建立缺少的產品",
+          "description": "在 Open Prices 上新增資料庫裡還沒有的產品"
         }
       }
     },
@@ -29,12 +29,12 @@
       "contribution_details": "瞭解為何您的貢獻至關重要"
     },
     "saved_filters": "已儲存篩選器",
-    "saved_filters_delete": "Delete saved filter",
-    "saved_filters_delete_title": "Delete saved filter?",
-    "saved_filters_delete_description": "This saved filter will be removed from this device.",
+    "saved_filters_delete": "刪除已儲存的篩選條件",
+    "saved_filters_delete_title": "要刪除已儲存的篩選條件嗎？",
+    "saved_filters_delete_description": "此已儲存的篩選條件將從這部裝置移除。",
     "saved_filters_delete_confirm": "刪除",
-    "saved_filters_pending": "{{count}} products waiting",
-    "saved_filters_pending_unknown": "Products waiting",
+    "saved_filters_pending": "{{count}} 項產品等待中",
+    "saved_filters_pending_unknown": "等待中的產品",
     "contribution_modal": {
       "title": "您的貢獻至關重要",
       "information": "“飢餓遊戲”（Hunger Games）是一項利用我們的光學字符識別（OCR）和人工智能成果的嘗試。當你使用由 “開放食品事實”（Open Food Facts）推出的 “飢餓遊戲” 時，您會完善我們的整個資料庫，這有助於社區做出更好的食品選擇。我們會收集您所做的標注，並利用它們使 “開放食品事實” 變得更加準確和高效。",
@@ -42,11 +42,11 @@
     },
     "statistics": {
       "title": "{{userName}} 的統計資料：",
-      "title_without_name": "Your statistics",
+      "title_without_name": "你的統計資料",
       "empty_state": {
-        "title": "No contributions yet",
-        "description": "Your contribution statistics will appear here once you start helping improve Open Food Facts.",
-        "action": "Start contributing"
+        "title": "尚無貢獻",
+        "description": "開始協助改善 Open Food Facts 後，你的貢獻統計就會顯示在這裡。",
+        "action": "開始貢獻"
       },
       "editorCount": {
         "title": "編輯器",
@@ -67,8 +67,8 @@
     "loading": "加載中"
   },
   "image_viewer": {
-    "compressed": "Compressed",
-    "load_original": "Load original"
+    "compressed": "已壓縮",
+    "load_original": "載入原始檔"
   },
   "questions": {
     "category": "分類",
@@ -88,10 +88,10 @@
     "skip": "略過 ",
     "yes": "是 ",
     "no_questions_remaining": "沒有待處理的問題 ",
-    "similar_questions": "Similar questions",
-    "no_similar_questions": "No similar questions",
-    "remaining_questions_count_one": "1 question remaining",
-    "remaining_questions_count_other": "{{count}} questions remaining",
+    "similar_questions": "類似問題",
+    "no_similar_questions": "沒有類似問題",
+    "remaining_questions_count_one": "剩下 1 個問題",
+    "remaining_questions_count_other": "剩下 {{count}} 個問題",
     "an_error_occurred": "發生錯誤。請重新載入頁面，稍後再試，或聯絡團隊。",
     "countries": "國家 ",
     "view": "查看 ",
@@ -104,8 +104,8 @@
     "last_annotations": "最新註解",
     "remaining_annotations": "待处理問題",
     "annotated_annotations": "已註解",
-    "no_images": "No images available",
-    "no_additional_info": "No additional information",
+    "no_images": "沒有可用的圖片",
+    "no_additional_info": "沒有其他資訊",
     "add_missing_info": "新增",
     "filters": {
       "active_filter_number": "+{{count}} 篩選器 ",
@@ -131,7 +131,7 @@
       },
       "placeholders": {
         "value": "值(芬達，英文：有機的，…)",
-        "country": "France, Germany, Japan, ...",
+        "country": "法國、德國、日本……",
         "brand": "歐尚（Auchan）、達能（Danone）和爾塔（Herta）…",
         "campaign": "標注活動",
         "predictor": "通用徽標偵測器、正規表示式、…"
@@ -155,7 +155,7 @@
         "share": "分享"
       },
       "share": {
-        "title": "Hunger Games filtered questions",
+        "title": "Hunger Games 篩選後的問題",
         "copied": "已複製連結"
       }
     },
@@ -226,13 +226,13 @@
   },
   "logos": {
     "dashboard": {
-      "title": "Logo dashboard",
-      "description": "Explore logo categories and help improve product data.",
+      "title": "標誌儀表板",
+      "description": "探索各類標誌，協助改善產品資料。",
       "category": "分類 ",
       "categories": "種類",
-      "logo_count_one": "{{count}} logo",
-      "logo_count_other": "{{count}} logos",
-      "more_info": "More info",
+      "logo_count_one": "{{count}} 個標誌",
+      "logo_count_other": "{{count}} 個標誌",
+      "more_info": "更多資訊",
       "questions": "常見問題",
       "search": "搜尋"
     },
@@ -280,8 +280,8 @@
       "title": "標誌搜尋",
       "description": "選擇一個您想要查詢的標識，然後讓我們開始把它們全都找出來。對於您標注的每個標識，我們都會獲取它的相鄰標識，以便你可能就會不停地進行標注了。（按下Shift鍵可選擇標識的範圍）",
       "ref_logos": "參考標識（已用此值進行標注的標識）\n",
-      "annotation_count_one": "Already {{formattedCount}} annotation. You can come back to this logo in a few days if you don't find any matching logos.",
-      "annotation_count_other": "Already {{formattedCount}} annotations. You can come back to this logo in a few days if you don't find any matching logos.",
+      "annotation_count_one": "這張標誌已有 {{formattedCount}} 筆標註。若找不到相符的標誌，可以過幾天再回來查看。",
+      "annotation_count_other": "這張標誌已有 {{formattedCount}} 筆標註。若找不到相符的標誌，可以過幾天再回來查看。",
       "remaining": "待標注的",
       "select_all": "選取全部",
       "unselect_all": "取消全選"
@@ -426,7 +426,7 @@
     "correct": "正確的"
   },
   "green-score": {
-    "description": "Here is a summary of questions that could improve Green-Score computation",
+    "description": "以下是可能改善 Green-Score 計算方式的問題摘要",
     "countryLabel": "國家"
   },
   "ingredients": {
@@ -450,7 +450,7 @@
     },
     "microsoft": {
       "title": "微軟",
-      "subtitle": "Get it from"
+      "subtitle": "從這裡取得"
     },
     "androidAPK": {
       "title": "Android APK",
