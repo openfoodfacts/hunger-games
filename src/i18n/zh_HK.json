@@ -2,7 +2,7 @@
   "home": {
     "game_selector": {
       "title": "你想要玩什麼遊戲？",
-      "external_link": "External link",
+      "external_link": "外部連結",
       "cards": {
         "questions": {
           "title": "常見問答",
@@ -13,28 +13,28 @@
           "description": "請找出與指定表章匹配的所有表章"
         },
         "green_score": {
-          "title": "Green-score",
-          "description": "Annotate the questions with the highest value"
+          "title": "Green-Score",
+          "description": "為價值最高的問題標註"
         },
         "create_products": {
-          "title": "Create missing products",
-          "description": "Add products that are not in the database yet, over on Open Prices"
+          "title": "建立缺少的產品",
+          "description": "在 Open Prices 新增資料庫尚未收錄的產品"
         }
       }
     },
     "account_band": {
       "title": "想要讓您的貢獻有所價值嗎？在Open Food Facts上創建帳戶或登入吧！",
-      "log_in": "Login",
+      "log_in": "登入",
       "sign_up": "註冊",
       "contribution_details": "了解為何您的貢獻很重要"
     },
     "saved_filters": "已儲存的篩選器",
-    "saved_filters_delete": "Delete saved filter",
-    "saved_filters_delete_title": "Delete saved filter?",
-    "saved_filters_delete_description": "This saved filter will be removed from this device.",
+    "saved_filters_delete": "刪除已儲存的篩選條件",
+    "saved_filters_delete_title": "刪除已儲存的篩選條件？",
+    "saved_filters_delete_description": "此已儲存的篩選條件將從本裝置移除。",
     "saved_filters_delete_confirm": "刪除",
-    "saved_filters_pending": "{{count}} products waiting",
-    "saved_filters_pending_unknown": "Products waiting",
+    "saved_filters_pending": "{{count}} 件產品待處理",
+    "saved_filters_pending_unknown": "待處理產品",
     "contribution_modal": {
       "title": "您的貢獻很重要",
       "information": "「飢餓遊戲」是我們運用OCR（光學字符識別）和人工智能的一項成果。當您使用Open Food Facts的「飢餓遊戲」時，您可以幫助我們改善整個資料庫，從而替社區做出更好的飲食選擇。我們將會收集您的註解，並將使用它們，以使Open Food Facts變得更加準確和高效。",
@@ -42,11 +42,11 @@
     },
     "statistics": {
       "title": "{{userName}} 的統計資料：",
-      "title_without_name": "Your statistics",
+      "title_without_name": "你的統計資料",
       "empty_state": {
-        "title": "No contributions yet",
-        "description": "Your contribution statistics will appear here once you start helping improve Open Food Facts.",
-        "action": "Start contributing"
+        "title": "尚未有貢獻",
+        "description": "你開始協助改善 Open Food Facts 後，貢獻統計資料便會顯示在這裡。",
+        "action": "開始貢獻"
       },
       "editorCount": {
         "title": "編輯",
@@ -67,8 +67,8 @@
     "loading": "載入中"
   },
   "image_viewer": {
-    "compressed": "Compressed",
-    "load_original": "Load original"
+    "compressed": "已壓縮",
+    "load_original": "載入原圖"
   },
   "questions": {
     "category": "分類",
@@ -88,24 +88,24 @@
     "skip": "略過",
     "yes": "是",
     "no_questions_remaining": "沒有待處理的問題",
-    "similar_questions": "Similar questions",
-    "no_similar_questions": "No similar questions",
-    "remaining_questions_count_one": "1 question remaining",
-    "remaining_questions_count_other": "{{count}} questions remaining",
-    "an_error_occurred": "An error occurred. Please reload, try later or contact the team.",
+    "similar_questions": "類似問題",
+    "no_similar_questions": "沒有類似問題",
+    "remaining_questions_count_one": "尚餘 1 條問題",
+    "remaining_questions_count_other": "尚餘 {{count}} 條問題",
+    "an_error_occurred": "發生錯誤。請重新載入、稍後再試，或聯絡團隊。",
     "countries": "國家地區",
     "view": "檢視",
     "edit": "編輯",
-    "remaining": "Remaining: {{count}}",
-    "remaining_other": "Remaining: >100",
+    "remaining": "剩餘：{{count}}",
+    "remaining_other": "剩餘：>100",
     "hide_images": "隱藏圖片（載入較快）",
     "display_images": "顯示圖片",
     "annotations": "3. Annotations",
     "last_annotations": "上一次注解",
     "remaining_annotations": "剩餘問題",
     "annotated_annotations": "已注解",
-    "no_images": "No images available",
-    "no_additional_info": "No additional information",
+    "no_images": "沒有可用的圖片",
+    "no_additional_info": "沒有補充資料",
     "add_missing_info": "新增",
     "filters": {
       "active_filter_number": "+{{count}} 篩選器",
@@ -117,7 +117,7 @@
         "brand": "品牌",
         "popularity": "人氣",
         "campaign": "展銷",
-        "predictor": "predictor"
+        "predictor": "預測器"
       },
       "long_label": {
         "type": "問題類型",
@@ -127,26 +127,26 @@
         "popularity": "依熱門程度排序",
         "edit": "",
         "campaign": "展銷活動",
-        "predictor": "Predictor (Source)"
+        "predictor": "預測器（來源）"
       },
       "placeholders": {
-        "value": "Value (Fanta, en:organic,...)",
-        "country": "France, Germany, Japan, ...",
-        "brand": "Auchan, Danone, Herta, ...",
-        "campaign": "Annotation campaigns",
-        "predictor": "universal-logo-detector, regex, ..."
+        "value": "數值（Fanta、en:organic……）",
+        "country": "法國、德國、日本……",
+        "brand": "Auchan、Danone、Herta 等",
+        "campaign": "標註活動",
+        "predictor": "universal-logo-detector、regex 等"
       },
-      "all_predictors": "All predictors",
+      "all_predictors": "所有預測器",
       "predictor": {
-        "ridge_model_ml": "Ridge Model ML",
-        "neural": "Neural",
-        "matcher": "Matcher",
+        "ridge_model_ml": "Ridge 模型 ML",
+        "neural": "神經網絡",
+        "matcher": "比對器",
         "google_cloud_vision": "Google Cloud Vision",
-        "regex": "Regex",
+        "regex": "正則表達式",
         "flashtext": "FlashText",
-        "nutriscore": "Nutriscore",
-        "universal_logo_detector": "Universal Logo Detector",
-        "ocr": "OCR"
+        "nutriscore": "Nutri-Score",
+        "universal_logo_detector": "通用標誌偵測器",
+        "ocr": "光學字元識別"
       },
       "actions": {
         "edit": "編輯篩選器",
@@ -155,41 +155,41 @@
         "share": "分享"
       },
       "share": {
-        "title": "Hunger Games filtered questions",
+        "title": "Hunger Games 已篩選問題",
         "copied": "Link copied"
       }
     },
-    "other_questions": "Other questions",
-    "send": "Send",
-    "flag": "Something wrong? Report/flag the image!",
-    "unflag": "Unflag the image",
-    "reset_filters": "Reset filters",
-    "log_in": "Login",
+    "other_questions": "其他問題",
+    "send": "傳送",
+    "flag": "有問題？請舉報／標記這張圖片！",
+    "unflag": "取消標記這張圖片",
+    "reset_filters": "重設篩選條件",
+    "log_in": "登入",
     "sign_up": "註冊",
-    "login_title": "Make your annotation count",
-    "login_description": "You are not currently logged into Open Food Facts. To get your answers directly applied to products, and associated to your account, consider logging in to your Open Food Facts account, or creating one",
-    "please_wait_while_we_fetch_the_question": "Please wait while we fetch the question!"
+    "login_title": "讓你的標註發揮作用",
+    "login_description": "你目前尚未登入 Open Food Facts。如希望你的答案直接套用到產品並與你的帳戶連結，請登入你的 Open Food Facts 帳戶或建立新帳戶。",
+    "please_wait_while_we_fetch_the_question": "我們正在取得問題，請稍候！"
   },
   "menu": {
     "title": "飢餓遊戲",
     "games": "遊戲",
     "questions": "常見問答",
     "logos": "標誌",
-    "logos-annotation": "Logos annotation",
-    "logos-search": "Logos search",
-    "logos-product-search": "Annotation per products",
-    "logos-deep-search": "Infinite annotation",
+    "logos-annotation": "標誌標註",
+    "logos-search": "標誌搜尋",
+    "logos-product-search": "按產品標註",
+    "logos-deep-search": "無限標註",
     "manage": "管理",
     "insights": "深層研析",
     "nutritions": "營養成分",
-    "ingredient-spellcheck": "Ingredient spellcheck",
-    "ingredient-detection": "Ingredient detection",
+    "ingredient-spellcheck": "成分拼字檢查",
+    "ingredient-detection": "成分偵測",
     "settings": "設定",
     "green-score": "Green-Score",
-    "dashboard": "Logos dashboard",
-    "tour": "Show tour",
-    "logged_in_user": "Logged as {{userName}}",
-    "log_in": "Click to login",
+    "dashboard": "標誌儀表板",
+    "tour": "顯示導覽",
+    "logged_in_user": "已登入為 {{userName}}",
+    "log_in": "點擊登入",
     "moderation": "Moderation",
     "ingredients": "成分"
   },
@@ -219,26 +219,26 @@
     "created_at": "創建於",
     "completed_at": "完成於",
     "automatic": "自動",
-    "human_required": "Human required",
-    "edit_product": "Open product edit",
-    "view_product": "Open product page",
-    "view_crops_for_this_product": "Annotate product logos"
+    "human_required": "需要人手處理",
+    "edit_product": "開啟產品編輯頁面",
+    "view_product": "開啟產品頁面",
+    "view_crops_for_this_product": "標註產品標誌"
   },
   "logos": {
     "dashboard": {
-      "title": "Logo dashboard",
-      "description": "Explore logo categories and help improve product data.",
+      "title": "標誌儀表板",
+      "description": "探索標誌類別，協助改善產品資料。",
       "category": "分類",
       "categories": "類別",
-      "logo_count_one": "{{count}} logo",
-      "logo_count_other": "{{count}} logos",
-      "more_info": "More info",
+      "logo_count_one": "{{count}} 個標誌",
+      "logo_count_other": "{{count}} 個標誌",
+      "more_info": "更多資訊",
       "questions": "常見問答",
       "search": "搜尋"
     },
     "annotation": "注解： ",
     "annotations": "標誌注解",
-    "task_description": "Select all logos that are exactly the same, and give them a name like \"en:EU Organic\" and a type like \"label\".",
+    "task_description": "選取所有完全相同的標誌，並為它們命名，例如「en:EU Organic」，以及設定類型，例如「label」。",
     "select_all": "選取全部",
     "unselect_all": "取消選取全部",
     "distance": "距離：",
@@ -248,11 +248,11 @@
     "label": "標籤",
     "brand": "品牌",
     "packager_code": "包裝商代碼",
-    "packaging": "Packaging",
+    "packaging": "包裝",
     "qr_code": "QR 代碼",
     "category": "分類",
     "nutrition_label": "營養標示貼標",
-    "no_logo": "Not a logo",
+    "no_logo": "不是標誌",
     "store": "商店",
     "detail": "標誌詳細說明",
     "id": "標誌 ID：",
@@ -264,116 +264,116 @@
     "number_of_results": "結果總數：",
     "loading": "載入中…",
     "refresh": "重新整理",
-    "search_specific": "Search specific logo",
+    "search_specific": "搜尋指定標誌",
     "load_more": "載入更多",
     "no_results": "未發現標誌",
-    "result_count": "Shows {{showing}} on {{available}} available",
-    "flag": "Something wrong? Report/flag the image!",
-    "unflag": "Unflag the image",
-    "crop_image_title": "crop of the logo",
-    "no_more_questions": "No more questions about this logo. You can try to find more logos with the following game.",
+    "result_count": "顯示 {{showing}} 個，共 {{available}} 個可用",
+    "flag": "有問題？請舉報／標記這張圖片！",
+    "unflag": "取消標記這張圖片",
+    "crop_image_title": "標誌的裁切區域",
+    "no_more_questions": "此標誌已沒有更多問題。你可以嘗試透過以下遊戲尋找更多標誌。",
     "loading_messages": {
-      "pending_reference_logos": "We are loading some logos examples to initialise the search",
-      "failed_reference_logos": "We did not find any logos with this annotation. Try to use the following game to annotate some of them."
+      "pending_reference_logos": "我們正在載入一些標誌範例以初始化搜尋",
+      "failed_reference_logos": "我們找不到具有此標註的標誌。請嘗試使用以下遊戲標註一些標誌。"
     },
     "deep_search": {
-      "title": "Logo search",
-      "description": "Select a logo you want to look for, and let's go to catch them all. For every logo you annotate, we will fetch it's neighbors such that you might never stop to annotate. (Press Shift to select range of logos)",
-      "ref_logos": "Reference logos (logo already annotated with this value)",
-      "annotation_count_one": "Already {{formattedCount}} annotation. You can come back to this logo in a few days if you don't find any matching logos.",
-      "annotation_count_other": "Already {{formattedCount}} annotations. You can come back to this logo in a few days if you don't find any matching logos.",
-      "remaining": "Remaining to annotate",
-      "select_all": "Select All",
-      "unselect_all": "Deselect All"
+      "title": "標誌搜尋",
+      "description": "選取你想尋找的標誌，然後一起把它們全部找出來。每標註一個標誌，我們就會取得它的鄰近標誌，讓你欲罷不能地一直標註。（按住 Shift 可選取連續範圍的標誌）",
+      "ref_logos": "參考標誌（已以此數值標註的標誌）",
+      "annotation_count_one": "已有 {{formattedCount}} 個標註。如果找不到相符的標誌，你可以過幾天再回來處理這個標誌。",
+      "annotation_count_other": "已有 {{formattedCount}} 個標註。如果找不到相符的標誌，你可以過幾天再回來處理這個標誌。",
+      "remaining": "尚待標註",
+      "select_all": "全選",
+      "unselect_all": "取消全選"
     }
   },
   "settings": {
     "settings": "設定",
     "language": "語言",
     "save": "儲存",
-    "reportIssue": "Found a bug? Please let us know.",
-    "dev_mode_title": "To get more options, activate the dev mode",
-    "dev_mode_label": "Dev Mode",
-    "dev_page_toggle": "Show {{name}} page",
+    "reportIssue": "發現程式錯誤？請告訴我們。",
+    "dev_mode_title": "如要取得更多選項，請啟用開發者模式",
+    "dev_mode_label": "開發者模式",
+    "dev_page_toggle": "顯示 {{name}} 頁面",
     "join_community": "加入社群",
-    "text1": "Open Food Facts is a collaborative project built by tens of thousands of volunteers and managed by a non-profit organization with 8 employees. We need your donations to fund the Open Food Facts 2024 budget and to continue to develop the project.",
-    "thank_you": "Thank you",
+    "text1": "Open Food Facts 是一個協作項目，由數以萬計的義工建立，並由一間有 8 名員工的非牟利組織管理。我們需要你的捐款來支付 Open Food Facts 2024 年的預算，並繼續發展這個項目。",
+    "thank_you": "謝謝",
     "donate": "贊助/捐款",
     "join_the_community": {
-      "discover_our": "Discover our ",
-      "code_of_conduct": "Code of conduct ",
-      "join_us_on": "Join us on ",
-      "forum": "Forum",
-      "subscribe_to_our": "Subscribe to our ",
-      "newsletter": "newsletter"
+      "discover_our": "了解我們的 ",
+      "code_of_conduct": "行為準則 ",
+      "join_us_on": "加入我們的 ",
+      "forum": "論壇",
+      "subscribe_to_our": "訂閱我們的 ",
+      "newsletter": "電子報"
     },
     "discover_the_project": "探索項目",
     "Who_we_are": "我們是誰",
-    "Vision_Mission_Values_and_Programs": "Vision, Mission, Values and Programs",
-    "FAQS": "FAQS",
-    "open_Food_Facts_blog": "Open Food Facts blog",
+    "Vision_Mission_Values_and_Programs": "願景、使命、價值觀與計劃",
+    "FAQS": "常見問題",
+    "open_Food_Facts_blog": "Open Food Facts 網誌",
     "Press": "傳媒",
-    "Open_Food_Facts_wiki": "Open Food Facts wiki (en)",
+    "Open_Food_Facts_wiki": "Open Food Facts 維基（英文）",
     "Translators": "翻譯員",
     "Partners": "合作伙伴",
-    "Open_Beauty_Facts": "Open Beauty Facts - cosmetics",
+    "Open_Beauty_Facts": "Open Beauty Facts - 化妝品",
     "text2": "來自全世界共同協作、自由且開放的食品資料庫。"
   },
   "helper": {
     "welcome": {
       "page1": {
         "title": "歡迎來到《飢餓遊戲》",
-        "text1": "Hunger Games is a collection of mini-games that help contribute to Open Food Facts in many ways. You can play our really exciting games from anywhere. Here is a guided tour of the entire website which will get you started.",
-        "text2": "Make sure to login to the Open Food Facts website to get credit for your contributions. If you make a mistake, please take the time to correct it by heading to the website.",
+        "text1": "Hunger Games 是一系列小遊戲，可透過多種方式協助你為 Open Food Facts 作出貢獻。你可以在任何地方玩我們這些非常刺激的遊戲。以下是整個網站的導覽，助你輕鬆上手。",
+        "text2": "請務必登入 Open Food Facts 網站，讓你的貢獻獲得記錄。如有出錯，請花點時間前往網站更正。",
         "text3": "如果對遊戲有任何疑問，請點擊頁面右上角的問號圖標，您可以通過 Slack 上的 #hunger-games 頻道聯繫我們。"
       },
       "page2": {
-        "title": "Questions Game",
-        "text1": "Does the food product belong to this brand?",
-        "text2": "Simply answer with a <strong>Yes/No</strong>! Don't know the answer? That's alright, just skip it.",
-        "text3": "You can also use your keyboard shortcuts: y,n and k.",
-        "text4": "You can <strong>filter</strong> the products based on country, brands, popularity and much more!",
-        "text5": "If you don't want to do this every single time, you can also <strong>save the filters</strong> by clicking on the star. Next time you come back, find the saved filters on the home page itself"
+        "title": "問題遊戲",
+        "text1": "這件食品是否屬於這個品牌？",
+        "text2": "只需回答<strong>是／否</strong>即可！不知道答案？沒關係，略過就好。",
+        "text3": "你也可以使用鍵盤快捷鍵：y、n 和 k。",
+        "text4": "你可以按國家、品牌、人氣等條件<strong>篩選</strong>產品！",
+        "text5": "如果你不想每次都這樣做，也可以點擊星號來<strong>儲存篩選條件</strong>。下次回來時，可在首頁直接找到已儲存的篩選條件"
       },
       "page3": {
-        "title": "Logos Game",
-        "text1": "Another popular game is the logos game where you have to <strong>select all the logos</strong> you feel are the same.",
-        "text2": "As shown in the example, once you select all the similar logos, just type their value and select where it is a brand, a label or something else. It's that simple!"
+        "title": "標誌遊戲",
+        "text1": "另一個受歡迎的遊戲是標誌遊戲，你需要在當中<strong>選出所有你認為相同的標誌</strong>。",
+        "text2": "如範例所示，選好所有相似的標誌後，只需輸入它們的數值，並選擇它屬於品牌、標籤還是其他類型。就是這麼簡單！"
       },
       "page4": {
-        "title": "Green-Score Questions Game",
-        "text1": "Help us finish the remaining questions in the most high priority labels!",
-        "text2": "These cards are linked to labels used in the computation of the Green-Score.",
-        "text3": "<strong>What is Green-Score?</strong>",
-        "text4": "Green-Score captures the total environmental footprint, making it easier for consumers to compare products and decide which is better for the environment."
+        "title": "Green-Score 問題遊戲",
+        "text1": "協助我們完成最高優先標籤的餘下問題！",
+        "text2": "這些卡片與計算 Green-Score 時所用的標籤有關。",
+        "text3": "<strong>什麼是 Green-Score？</strong>",
+        "text4": "Green-Score 反映整體的環境足跡，讓消費者更容易比較不同產品，並判斷哪一款對環境更友善。"
       },
       "page5": {
         "title": "設定",
-        "text1": "Set your preferred language, and report issues from our settings page.",
-        "text2": "If you're a developer, you can also explore our database content using our dev mode."
+        "text1": "在設定頁面設定你的偏好語言及回報問題。",
+        "text2": "如果你是開發者，也可以使用開發者模式瀏覽我們的資料庫內容。"
       },
       "page6": {
-        "title": "Tour",
-        "text1": "Got stuck somewhere? Want to take the tour again?",
-        "text2": "Just click on the question mark and start the journey again!"
+        "title": "導覽",
+        "text1": "遇到困難？想再看一次導覽？",
+        "text2": "只需點擊問號，即可重新開始導覽！"
       }
     },
     "logos": {
       "page1": {
         "title": "選項",
-        "text1": "Select the crops of a same logo by clicking on them",
-        "text2": "Selected logos go to the top of the page, you can unselect them by clicking again on them"
+        "text1": "點擊並選取同一個標誌的裁切圖",
+        "text2": "已選取的標誌會移到頁面頂部，再次點擊即可取消選取"
       },
       "page2": {
         "title": "警告",
-        "text1": "If the crop contains multiple logos, do not select it.",
-        "text2": "If the crop contains only a partial part of a logo, you can select it."
+        "text1": "如裁切圖包含多個標誌，請勿選取。",
+        "text2": "如裁切圖只包含標誌的一部分，你可以選取。"
       },
       "page3": {
         "title": "驗證",
-        "text1": "Indicate the type of logo (label, brand, QRcode, ...)",
-        "text2": "If it is a label or a brand logo, indicate which one it is",
-        "text3": "Now you can submit your selection",
+        "text1": "註明標誌的類型（標籤、品牌、二維碼……）",
+        "text2": "如果是標籤或品牌標誌，請註明是哪一個",
+        "text3": "現在你可以提交選取結果",
         "text4": "謝謝您！:D"
       }
     },
@@ -382,75 +382,75 @@
     "close": "關閉"
   },
   "nutrition": {
-    "table_partialy_filled": "Table with already some data",
-    "display_off_values": "Display values from OpenFoodFacts",
-    "nutrients": "Nutrients",
+    "table_partialy_filled": "已有部分資料的表格",
+    "display_off_values": "顯示 OpenFoodFacts 的數值",
+    "nutrients": "營養素",
     "serving_size": "份量",
-    "add_nutrient": "-- add nutrient --",
-    "validate_100g": "Validate (100g)",
-    "validate_serving": "Validate (serving)",
+    "add_nutrient": "-- 新增營養素 --",
+    "validate_100g": "驗證（100 克）",
+    "validate_serving": "驗證（食用分量）",
     "skip": "略過",
-    "invalid_image": "Invalid image",
+    "invalid_image": "無效圖片",
     "pictures": {
-      "picture_date": "Photo uploaded",
-      "selected_as_nutrients": "Selected as nutriment image ✅",
-      "not_selected_as_nutrients": "Not selected as nutriment ❌"
+      "picture_date": "相片已上載",
+      "selected_as_nutrients": "已選為營養素圖片 ✅",
+      "not_selected_as_nutrients": "未選為營養素 ❌"
     },
     "instructions": {
-      "open_button": "Open instructions",
-      "title": "How to use the interface",
-      "chose_between_empty_and_partially_filled": "You can chose between products for which OpenFoodFacts (OFF) has no data about the nutrients. Or product with partially filled nutrient table.",
-      "indicate_not_provided_value": "Empty inputs are ignored. If fibers are not present in the table, you can put \"-\" to specify the value is not available.",
-      "validate_one_column": "Choose the size it is displayed in the picture. If you have 100g and serving size, please choose 100g because it's a normalized format.",
-      "skip_button": "If you don't know how to deal with an image, or you just don't want to do it, press \"skip\". Other user will be able to handle it.",
-      "invalid_image_button": "If the pictures is not a nutritional table, press \"Invalid image\" to remove it from the list of the images to verify",
+      "open_button": "開啟說明",
+      "title": "如何使用此介面",
+      "chose_between_empty_and_partially_filled": "你可以選擇 OpenFoodFacts（OFF）沒有營養素資料的產品，或營養素表格只填寫了部分的產品。",
+      "indicate_not_provided_value": "空白欄位會被忽略。如表格中沒有膳食纖維，可輸入「-」表示該數值不可用。",
+      "validate_one_column": "選擇圖片中顯示的計量基準。如果同時有 100 克和食用分量，請選擇 100 克，因為那是標準化格式。",
+      "skip_button": "如果你不知道如何處理某張圖片，或不想處理，請按「略過」。其他用戶可以接手處理。",
+      "invalid_image_button": "如果圖片不是營養標籤表格，請按「無效圖片」將它從待核對的圖片清單中移除",
       "close": "關閉"
     }
   },
   "notfound": {
-    "image_alt": "404 not found",
-    "nopage": "Whoops! The page you're looking for can't be found.",
-    "redirect1": "Want to play some games?",
-    "redirect2": "Click here"
+    "image_alt": "找不到網頁（404）",
+    "nopage": "糟糕！找不到你要找的頁面。",
+    "redirect1": "想玩些遊戲嗎？",
+    "redirect2": "按此"
   },
   "nutriscore": {
-    "image_alt": "cropped image",
-    "label": "Annotate Nutri-Score logo detection by batch.",
-    "description": "To do so, select all the images showing the correct/wrong Nutri-Score value ({{label}}), and click on the bottom buttons to say if you selected a set correct or wrong ones.",
-    "images_remaining": "Still {{remaining}} to annotate",
-    "image_sizes": "Image sizes",
-    "zoom_on_logo": "Zoom on logo",
+    "image_alt": "裁切圖片",
+    "label": "批次標註 Nutri-Score 標誌偵測結果。",
+    "description": "請選取所有顯示正確／錯誤 Nutri-Score 數值（{{label}}）的圖片，然後按下方按鈕說明你選取的是一組正確還是錯誤的圖片。",
+    "images_remaining": "尚有 {{remaining}} 項待標註",
+    "image_sizes": "圖片尺寸",
+    "zoom_on_logo": "放大標誌",
     "select_all": "選取全部",
     "deselect_all": "取消選取全部",
-    "incorrect": "Wrong",
-    "correct": "Correct ({{label}})"
+    "incorrect": "錯誤",
+    "correct": "正確（{{label}}）"
   },
   "green-score": {
-    "description": "Here is a summary of questions that could improve Green-Score computation",
+    "description": "以下問題可協助改善 Green-Score 的計算",
     "countryLabel": "國家"
   },
   "ingredients": {
-    "description": "This game allows you to validate the pre-selection of images of ingredients lists in various languages for a product, and validate the extracted ingredients.",
-    "current_text": "text from off",
-    "confidence_score": "language confidence",
-    "revert": "Revert",
-    "parsing": "Get server understanding",
-    "send": "Validate & send",
-    "skip": "Skip this product",
-    "getRobotoffPrediciton": "Get predictions from Robotoff"
+    "description": "這個遊戲讓你驗證某件產品各種語言成分表的預選圖片，並確認抽取出的成分。",
+    "current_text": "OFF 的文字",
+    "confidence_score": "語言可信度",
+    "revert": "還原",
+    "parsing": "取得伺服器的理解結果",
+    "send": "驗證並傳送",
+    "skip": "略過這件產品",
+    "getRobotoffPrediciton": "取得 Robotoff 的預測"
   },
   "footer": {
     "appStore": {
       "title": "App Store",
-      "subtitle": "Download on the"
+      "subtitle": "下載於"
     },
     "playStore": {
-      "title": "Play Store",
-      "subtitle": "Get it on"
+      "title": "Google Play 商店",
+      "subtitle": "於此取得"
     },
     "microsoft": {
-      "title": "Microsoft",
-      "subtitle": "Get it from"
+      "title": "Microsoft 商店",
+      "subtitle": "從此下載"
     },
     "androidAPK": {
       "title": "Android APK",
