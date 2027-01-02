@@ -7,6 +7,7 @@ import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
 import Link from "@mui/material/Link";
 import LinearProgress from "@mui/material/LinearProgress";
+import CircularProgress from "@mui/material/CircularProgress";
 
 import LogoGrid from "../../components/LogoGrid";
 import LogoForm from "../../components/LogoForm";
@@ -50,11 +51,10 @@ const LoadingReferenceLogos = () => {
   const { t } = useTranslation();
   return (
     <Box sx={{ width: "100%", textAlign: "center", py: 5, m: 0 }}>
-      <Typography variant="subtitle1">
+      <Typography variant="subtitle1" sx={{ mb: 3 }}>
         {t("logos.loading_messages.pending_reference_logos")}
       </Typography>
-      <br />
-      <Loader />
+      <CircularProgress />
     </Box>
   );
 };
@@ -161,7 +161,6 @@ export default function LogoSearch() {
   React.useEffect(() => {
     let isValid = true;
     const fetchLogosToAnnotate = async () => {
-      setIsLoadingToAnnotateLogos(true);
       if ((page + 1) * pageSize <= logosToAnnotate.length) {
         // We already have one page in advance
         return;
@@ -170,6 +169,7 @@ export default function LogoSearch() {
         // no more logos to fetch
         return;
       }
+      setIsLoadingToAnnotateLogos(true);
       const {
         data: { results },
       } = await robotoff.getLogoAnnotations(
@@ -312,6 +312,11 @@ export default function LogoSearch() {
     );
   };
 
+  const visibleLogos = logosToAnnotate.slice(
+    (page - 1) * pageSize,
+    page * pageSize,
+  );
+
   return (
     <React.Suspense fallback={<Loader />}>
       <Box sx={{ padding: 2 }}>
@@ -372,9 +377,16 @@ export default function LogoSearch() {
           </Button>
         </Box>
 
-        {isLoadingToAnnotateLogos && <LinearProgress />}
+        {isLoadingToAnnotateLogos &&
+          (visibleLogos.length === 0 ? (
+            <Box sx={{ width: "100%", textAlign: "center", py: 5 }}>
+              <CircularProgress />
+            </Box>
+          ) : (
+            <LinearProgress />
+          ))}
         <LogoGrid
-          logos={logosToAnnotate.slice((page - 1) * pageSize, page * pageSize)}
+          logos={visibleLogos}
           toggleLogoSelection={toggleSelection}
           setLogoSelectionRange={setRangeSelection}
           sx={{ pt: 0 }}
