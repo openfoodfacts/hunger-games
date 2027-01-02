@@ -63,10 +63,15 @@ export const RobotoffIngredientSpellcheck = () => {
   );
 };
 
-export const RobotoffIngredientDetection = () => {
+export const RobotoffIngredientDetection = ({
+  campaigns,
+}: {
+  campaigns?: string;
+}) => {
   return (
     <div>
       <robotoff-ingredient-detection
+        campaigns={campaigns}
         display-product-link
       ></robotoff-ingredient-detection>
     </div>
