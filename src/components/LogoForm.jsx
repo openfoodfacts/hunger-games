@@ -52,8 +52,11 @@ const useLogoForm = (value, type, request) => {
 
   const send = React.useCallback(async () => {
     setIsSending(true);
-    await request(getFormattedValues({ type: innerType, value: innerValue }));
-    setIsSending(false);
+    try {
+      await request(getFormattedValues({ type: innerType, value: innerValue }));
+    } finally {
+      setIsSending(false);
+    }
   }, [request, innerType, innerValue]);
 
   const isDifferent =
