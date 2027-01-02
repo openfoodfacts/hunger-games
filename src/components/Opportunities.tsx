@@ -2,6 +2,7 @@ import * as React from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 
+import Alert from "@mui/material/Alert";
 import Typography from "@mui/material/Typography";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
@@ -146,23 +147,29 @@ const useCategoryTranslations = (pages: Opportunity[][]) => {
 const Opportunities = (props: OpportunitiesProps) => {
   const { type, campaign, countryCode } = props;
   const { t } = useTranslation();
-  const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } =
-    useInfiniteQuery({
-      queryKey: ["opportunities", type, campaign, countryCode],
-      initialPageParam: 1,
-      queryFn: async ({ pageParam }) => {
-        const response = await robotoff.getUnansweredValues({
-          type,
-          campaign,
-          countryCode,
-          page: pageParam,
-          count: pageSize,
-        });
-        return response.data.questions ?? [];
-      },
-      getNextPageParam: (lastPage, pages) =>
-        lastPage.length < pageSize ? undefined : pages.length + 1,
-    });
+  const {
+    data,
+    isError,
+    isLoading,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    queryKey: ["opportunities", type, campaign, countryCode],
+    initialPageParam: 1,
+    queryFn: async ({ pageParam }) => {
+      const response = await robotoff.getUnansweredValues({
+        type,
+        campaign,
+        countryCode,
+        page: pageParam,
+        count: pageSize,
+      });
+      return response.data.questions ?? [];
+    },
+    getNextPageParam: (lastPage, pages) =>
+      lastPage.length < pageSize ? undefined : pages.length + 1,
+  });
   const remainingQuestions = React.useMemo(
     () =>
       [...(data?.pages.flat() ?? [])].sort(
@@ -210,14 +217,22 @@ const Opportunities = (props: OpportunitiesProps) => {
               0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
               19, 20, 21, 22, 23, 24,
             ].map((id) => <CardSkeleton key={id} />)}
-          <Button
-            disabled={isLoading || isFetchingNextPage || !hasNextPage}
-            variant="contained"
-            sx={{ gridColumn: "1 / -1", justifySelf: "center", px: 4 }}
-            onClick={() => void fetchNextPage()}
-          >
-            {t("logos.load_more")}
-          </Button>
+          {isError && !isFetchingNextPage && (
+            <Alert severity="error" sx={{ gridColumn: "1 / -1" }}>
+              {t("questions.an_error_occurred")}
+            </Alert>
+          )}
+          {/* If the first page failed, there is nothing to load more of. */}
+          {(data || !isError) && (
+            <Button
+              disabled={isLoading || isFetchingNextPage || !hasNextPage}
+              variant="contained"
+              sx={{ gridColumn: "1 / -1", justifySelf: "center", px: 4 }}
+              onClick={() => void fetchNextPage()}
+            >
+              {t("logos.load_more")}
+            </Button>
+          )}
         </Box>
       </Box>
     </React.Suspense>
