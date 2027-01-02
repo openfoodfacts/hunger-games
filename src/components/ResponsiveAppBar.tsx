@@ -26,6 +26,8 @@ import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import InsightsIcon from "@mui/icons-material/Insights";
 import AppsIcon from "@mui/icons-material/Apps";
+import { useTheme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
 
 import Collapse from "@mui/material/Collapse";
 import List from "@mui/material/List";
@@ -199,6 +201,9 @@ const NavBrand = ({ compact = false }: { compact?: boolean }) => {
 
 const ResponsiveAppBar = () => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
+  const [wasDesktop, setWasDesktop] = React.useState(isDesktop);
   const [anchorElNav, setAnchorElNav] = React.useState<HTMLElement | null>(
     null,
   );
@@ -230,6 +235,11 @@ const ResponsiveAppBar = () => {
     setAnchorElNav(null);
     setGroupMenu(null);
   };
+  // Close any open menu when the layout changes, since its button gets hidden
+  if (isDesktop !== wasDesktop) {
+    setWasDesktop(isDesktop);
+    closeNavigation();
+  }
   const openLogin = () =>
     void (async () => {
       if (!(await refresh())) {
@@ -240,6 +250,12 @@ const ResponsiveAppBar = () => {
   const countrySelector = (
     <Box
       data-welcome-tour="country"
+      // Inside the menu, typing would jump to other items. Escape and Tab still close it.
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" && event.key !== "Tab") {
+          event.stopPropagation();
+        }
+      }}
       sx={{
         display: "flex",
         alignItems: "center",
@@ -348,10 +364,11 @@ const ResponsiveAppBar = () => {
           disableGutters
           sx={{ minHeight: { xs: 58, lg: 66 }, px: { xs: 0.5, lg: 0 } }}
         >
+          {/* The full menu needs about 1100px when logged out, so smaller screens use the menu button */}
           <Box
             sx={{
               flexGrow: 1,
-              display: { xs: "flex", md: "none" },
+              display: { xs: "flex", lg: "none" },
               alignItems: "center",
               maxWidth: "100%",
             }}
@@ -422,7 +439,21 @@ const ResponsiveAppBar = () => {
                 </MenuItem>
               )}
               <Divider />
-              {countrySelector}
+              {/* A menu item, so the arrow keys can reach it. Enter moves to the search input. */}
+              <MenuItem
+                aria-label={t("menu.country", { defaultValue: "Country" })}
+                disableRipple
+                onClick={(event) => {
+                  const input = event.currentTarget.querySelector("input");
+                  if (input && event.target === event.currentTarget) {
+                    input.focus();
+                    input.select();
+                  }
+                }}
+                sx={{ px: "0 !important", py: 0 }}
+              >
+                {countrySelector}
+              </MenuItem>
               <MenuItem
                 component={Link as React.ElementType}
                 to="/settings"
@@ -497,7 +528,7 @@ const ResponsiveAppBar = () => {
 
           <Box
             sx={{
-              display: { xs: "none", md: "flex" },
+              display: { xs: "none", lg: "flex" },
               alignItems: "center",
               width: "100%",
               justifyContent: "space-between",
