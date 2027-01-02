@@ -3459,14 +3459,14 @@ __metadata:
     eslint-plugin-react-refresh: "npm:^0.5.7"
     globals: "npm:^17.13.0"
     husky: "npm:^9.1.7"
-    i18next: "npm:^27.2.10"
+    i18next: "npm:^27.2.17"
     i18next-resources-to-backend: "npm:^1.2.3"
     knip: "npm:^6.43.0"
     lodash-es: "npm:^4.18.1"
     prettier: "npm:^3.9.10"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-i18next: "npm:^18.0.3"
+    react-i18next: "npm:^18.0.5"
     react-map-interaction: "npm:^2.1.0"
     react-router: "npm:^8.5.1"
     react-zoom-pan-pinch: "npm:^4.4.0"
@@ -3497,15 +3497,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.10":
-  version: 27.2.10
-  resolution: "i18next@npm:27.2.10"
+"i18next@npm:^27.2.17":
+  version: 27.2.17
+  resolution: "i18next@npm:27.2.17"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/7681994a1ff901b3ee6aed9eaf29440f177813a1b17c43b5ec95f55cd7bfad03a9345dbfdd12f1ed3cac84e9c6dfaccee8c3c10041f0e1a9fd2970add1016d98
+  checksum: 10/ab0297a393a18e588437739f512c03610bf5a5fe682e0cd768a2c262e1cad3071432a96859285c172fb196de786b0e39910c4e6de979ad9f2eb6f58beb092f1b
   languageName: node
   linkType: hard
 
@@ -4909,9 +4909,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-i18next@npm:^18.0.3":
-  version: 18.0.3
-  resolution: "react-i18next@npm:18.0.3"
+"react-i18next@npm:^18.0.5":
+  version: 18.0.5
+  resolution: "react-i18next@npm:18.0.5"
   dependencies:
     html-parse-stringify: "npm:^4.0.1"
   peerDependencies:
@@ -4924,7 +4924,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10/94c6f99f194378f6c3a0cfa050647593b9e61655c60396e3ce8cdc0e078caf1769cac465b51aedaf8716e8dbf400ea0518fbc20edc912339a531b587ea4fdadb
+  checksum: 10/8147192c1dcbc7eb00b2693c37eda822bd154ad3e2a0fe3837546b03ea9c88056778687a71c0b74fc83ef4a3b3dd7fd5117eae43d4cca19a0c1db9946df3e9e1
   languageName: node
   linkType: hard
 
