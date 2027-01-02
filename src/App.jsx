@@ -7,6 +7,7 @@ import { useMatomo } from "./hooks/matomo";
 import axios from "axios";
 
 import ResponsiveAppBar from "./components/ResponsiveAppBar";
+import BackNavigation from "./components/BackNavigation";
 import DevModeContext from "./contexts/devMode";
 import {
   getColor,
@@ -263,6 +264,7 @@ export default function App() {
                 <React.Suspense fallback={null}>
                   <ResponsiveAppBar />
                 </React.Suspense>
+                <BackNavigation />
                 <React.Suspense fallback={<Loader />}>
                   <Routes>
                     <Route path="/" element={<Home />} />
