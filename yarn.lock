@@ -1591,25 +1591,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.108.7":
-  version: 5.108.7
-  resolution: "@tanstack/query-core@npm:5.108.7"
-  checksum: 10/55f3f50af732deb3737763e5e5aca336f4d51f522a07ab251cdd90e31c7579f7d2d5a1084f4d7a61f6556cb0723e5aebb1de112c6a5dd42b562677e507f5f5ad
+"@tanstack/query-core@npm:5.109.0":
+  version: 5.109.0
+  resolution: "@tanstack/query-core@npm:5.109.0"
+  checksum: 10/c95091db89526ce9456b3c6e98b2329ac0d5930c0f05a05c6dbfdb8128cc47b27a1725966c0d7f86a045d5141d839a9b33797793fdcac0e757786ffc9ed639ae
   languageName: node
   linkType: hard
 
-"@tanstack/react-query@npm:^5.108.7":
-  version: 5.108.7
-  resolution: "@tanstack/react-query@npm:5.108.7"
+"@tanstack/react-query@npm:^5.109.0":
+  version: 5.109.0
+  resolution: "@tanstack/react-query@npm:5.109.0"
   dependencies:
-    "@tanstack/query-core": "npm:5.108.7"
+    "@tanstack/query-core": "npm:5.109.0"
   peerDependencies:
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/916ddcfd07a90f0471a8a5a455b8982f15e2a503d2889fa9b6d0e86aff2c2311a1038bfccc9507efd43b161e2a96afef31a5ec8b1db9332350c5f41fa55369ce
+  checksum: 10/c4fc5cb85fd2a44b2ed20068399a0adb713da53b4cfd03ac5bd816df4b94f0fa0aaaf30c5f67bb71f7626275bd17181f3d8e5d4cd4514d982c9a3fb82cace254
   languageName: node
   linkType: hard
 
@@ -3446,7 +3446,7 @@ __metadata:
     "@openfoodfacts/openfoodfacts-nodejs": "npm:2.0.0-alpha.36"
     "@openfoodfacts/openfoodfacts-webcomponents": "npm:^1.18.3"
     "@reactour/tour": "npm:^3.8.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.109.0"
     "@types/lodash-es": "npm:^4"
     "@types/node": "npm:^26.6.6"
     "@types/react": "npm:^19.3.0"
