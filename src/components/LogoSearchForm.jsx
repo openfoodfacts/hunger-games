@@ -4,6 +4,8 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import Button from "@mui/material/Button";
+import FormHelperText from "@mui/material/FormHelperText";
+import Box from "@mui/material/Box";
 
 import { useTranslation } from "react-i18next";
 
@@ -59,13 +61,27 @@ const LogoSearchForm = (props) => {
     barcode: innerBarcode,
   } = currentDraft;
 
+  const valueNotRequired = TYPE_WITHOUT_VALUE.includes(innerType);
+  const guidanceType = valueNotRequired ? innerType : innerType || "default";
+  const valuePlaceholder = t(
+    `logos.value_guidance.${guidanceType}_placeholder`,
+  );
+  const valueHelper = t(`logos.value_guidance.${guidanceType}_help`);
+
   return (
     <Stack direction="column" spacing={{ xs: 1, sm: 2, md: 4 }} {...other}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={1} wrap="wrap">
         <TextField
           fullWidth
+          sx={{ flex: 1 }}
           value={innerType}
-          onChange={(event) => updateDraft({ type: event.target.value })}
+          onChange={(event) => {
+            const nextType = event.target.value;
+            updateDraft({
+              type: nextType,
+              ...(TYPE_WITHOUT_VALUE.includes(nextType) ? { value: "" } : {}),
+            });
+          }}
           select
           label={t("logos.type")}
           size="small"
@@ -77,31 +93,43 @@ const LogoSearchForm = (props) => {
           ))}
         </TextField>
         {["label", "category", "packaging"].includes(innerType) ? (
-          <LabelFilter
-            showKey
-            fullWidth
-            value={innerValue}
-            onChange={(newValue) => updateDraft({ value: newValue })}
-            insightType={innerType}
-            label={t("logos.value")}
-            size="small"
-          />
+          <Box sx={{ flex: 1 }}>
+            <LabelFilter
+              showKey
+              fullWidth
+              value={innerValue}
+              onChange={(newValue) => updateDraft({ value: newValue })}
+              insightType={innerType}
+              label={t("logos.value")}
+              placeholder={valuePlaceholder}
+              size="small"
+            />
+            {!innerValue && <FormHelperText>{valueHelper}</FormHelperText>}
+          </Box>
         ) : innerType === "brand" ? (
-          <TaxonomyAutoSelect
-            taxonomy="brand"
-            value={innerValue}
-            onChange={(newValue) => updateDraft({ value: newValue })}
-            showKey
-            fullWidth
-            size="small"
-            label={t("logos.value")}
-          />
+          <Box sx={{ flex: 1 }}>
+            <TaxonomyAutoSelect
+              taxonomy="brand"
+              value={innerValue}
+              onChange={(newValue) => updateDraft({ value: newValue })}
+              showKey
+              fullWidth
+              size="small"
+              label={t("logos.value")}
+              placeholder={valuePlaceholder}
+            />
+            {!innerValue && <FormHelperText>{valueHelper}</FormHelperText>}
+          </Box>
         ) : (
           <TextField
             fullWidth
+            sx={{ flex: 1 }}
             value={innerValue}
             onChange={(event) => updateDraft({ value: event.target.value })}
             label={t("logos.value")}
+            placeholder={valuePlaceholder}
+            helperText={valueHelper}
+            disabled={valueNotRequired}
             size="small"
           />
         )}
