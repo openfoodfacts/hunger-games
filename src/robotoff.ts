@@ -157,7 +157,8 @@ const robotoff = {
     }
     return robotoffClient.insights(
       removeEmptyKeys({
-        barcode: barcode ? Number(barcode) : undefined,
+        // The generated query type says number, which rounds barcodes past 16 digits.
+        barcode: barcode ? (barcode as unknown as number) : undefined,
         insight_types: insightType,
         value_tag: valueTag,
         annotation: annotation ? Number(annotation) : undefined,
