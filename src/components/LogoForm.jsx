@@ -7,9 +7,9 @@ import Button from "@mui/material/Button";
 
 import { useTranslation } from "react-i18next";
 
-import LabelFilter from "../components/QuestionFilter/LabelFilter";
 import { TYPE_WITHOUT_VALUE } from "../const";
 import { logoTypeOptions } from "./logoTypeOptions";
+import LogoValueInput from "./LogoValueInput";
 
 const isValidAnnotation = ({ type, value }) => {
   if (type?.length === 0) return false;
@@ -68,25 +68,20 @@ const useLogoForm = (value, type, request) => {
     value: innerValue,
   });
 
-  const hasAutoComplet = ["label", "category", "packaging"].includes(innerType);
-
   const typeControl = {
     value: innerType,
     onChange: (event) => updateDraft({ type: event.target.value }),
   };
   const valueControl = {
-    insightType: hasAutoComplet ? innerType : undefined,
+    type: innerType,
     value: innerValue,
-    onChange: hasAutoComplet
-      ? (newValue) => updateDraft({ value: newValue })
-      : (event) => updateDraft({ value: event.target.value }),
+    onChange: (newValue) => updateDraft({ value: newValue }),
   };
 
   return {
     isSending,
     send,
     isDifferent,
-    hasAutoComplet,
     isValid,
     typeControl,
     valueControl,
@@ -97,15 +92,8 @@ const LogoForm = (props) => {
   const { value, type, updateMode, request, isLoading, ...other } = props;
   const { t } = useTranslation();
 
-  const {
-    isSending,
-    send,
-    isDifferent,
-    isValid,
-    hasAutoComplet,
-    typeControl,
-    valueControl,
-  } = useLogoForm(value, type, request);
+  const { isSending, send, isDifferent, isValid, typeControl, valueControl } =
+    useLogoForm(value, type, request);
 
   return (
     <Stack
@@ -126,22 +114,12 @@ const LogoForm = (props) => {
           </MenuItem>
         ))}
       </TextField>
-      {hasAutoComplet ? (
-        <LabelFilter
-          showKey
-          {...valueControl}
-          label={t("logos.value")}
-          size="small"
-          sx={{ minWidth: { xs: "80%", sm: 350 } }}
-        />
-      ) : (
-        <TextField
-          {...valueControl}
-          label={t("logos.value")}
-          sx={{ minWidth: { xs: "80%", sm: 350 } }}
-          size="small"
-        />
-      )}
+      <LogoValueInput
+        {...valueControl}
+        label={t("logos.value")}
+        size="small"
+        sx={{ minWidth: { xs: "80%", sm: 350 } }}
+      />
       <Button
         onClick={send}
         loading={isSending}
